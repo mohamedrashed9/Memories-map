@@ -1,0 +1,148 @@
+/* css/photos.css
+   The photos: the pile's prints, the full-screen viewer and the share button. */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* The photo is centred between the close button above and the note button below, so it never rides up or sinks */
+  /* The bottom keeps clear of the share button, which sits in the same place on every page */
+  padding: calc(100px + var(--safe-top)) 0 calc(var(--tab-bar-height) + var(--safe-bottom) + 96px);
+  /* Like every popup: the page stays behind it, dimmed and blurred (the same look as the sheets) */
+  background: var(--scrim);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  touch-action: none;
+  transition: opacity 0.3s ease;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+}
+
+/* The X lies on the photo, in its top right corner, on a dark glass circle so it reads on any picture */
+.lightbox-close {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  width: 36px;
+  height: 36px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #fff;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox-stage {
+  position: relative;
+  margin: 0;
+  transform: scale(0.96);
+  transition: transform 0.3s var(--ease);
+}
+
+.lightbox.is-open .lightbox-stage {
+  transform: none;
+}
+
+.lightbox-image {
+  display: block;
+  max-width: calc(100vw - 56px);
+  max-height: calc(100dvh - 236px - var(--safe-top) - var(--safe-bottom));
+  object-fit: contain;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* The close button of a light sheet needs a dark tint instead of a pale one */
+html[data-theme="light"] .sheet-close {
+  background: rgba(60, 30, 40, 0.08);
+}
+
+/* The photo viewer is ivory in the light look, so the photo gets a softer shadow */
+html[data-theme="light"] .lightbox-image {
+  box-shadow: 0 16px 40px rgba(60, 30, 40, 0.22);
+}
+
+/* A round icon button, always above the photos whatever their size, and solid so it reads on any photo behind it */
+/* Fixed in one place on the screen, the same under the pile and in the photo viewer, whatever the photo's size:
+   centred, just above where the tab bar sits */
+.photo-share {
+  position: fixed;
+  z-index: 60;
+  bottom: var(--above-bar);
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--cta);
+  color: var(--on-accent);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+  transition: transform 0.1s ease-out;
+}
+
+.photo-share:active {
+  transform: scale(0.92);
+}
+
+.photo-share svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.photo-share[hidden] {
+  display: none;
+}
+
+/* The photos page keeps room at its bottom for the share button, so the pile always sits above it */
+.page[data-page="memories"] .page-body {
+  padding-bottom: 78px;
+}
+
+/* "sent": a soft word just above the share button once the photo went to the chat, with no box or border */
+.share-sent {
+  position: fixed;
+  z-index: 60;
+  /* A clear gap above the share button, not touching it */
+  bottom: calc(var(--above-bar) + 70px);
+  left: 50%;
+  translate: -50% 4px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+  backdrop-filter: blur(6px);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, translate 0.25s ease;
+}
+
+.share-sent.is-shown {
+  opacity: 0.85;
+  translate: -50% 0;
+}
+
+.lightbox .share-sent {
+  z-index: 3;
+}

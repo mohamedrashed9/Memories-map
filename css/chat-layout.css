@@ -1,0 +1,164 @@
+/* css/chat-layout.css
+   The chat page layout: where the list and the box sit, the unread dot, the page without a tab bar, the keyboard, and photo bubbles. */
+
+/* The messages fill the page between the title card and the box to write, which sits just above the tab bar */
+/* The page itself already ends above the tab bar, so it needs no room of its own for it */
+.page--chat {
+  padding-bottom: 0;
+}
+
+.page--chat .chat-list {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  margin: 8px 16px 0;
+  /* Room at the top so the first message sits clear of the fade; only a small gap above the box to write */
+  padding: 40px 4px 10px;
+  /* The messages melt away softly at the top instead of being cut by a hard edge */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 44px);
+  mask-image: linear-gradient(to bottom, transparent, #000 44px);
+}
+
+/* Few messages sit at the bottom, right above the box, like WhatsApp (an auto margin keeps the list scrollable) */
+.page--chat .chat-list > :first-child {
+  margin-top: auto;
+}
+
+.page--chat .chat-compose[hidden] {
+  display: none;
+}
+
+/* A rose dot on the chat tab while the other one's newest message is unread */
+.tab-dot {
+  position: absolute;
+  top: 9px;
+  right: 9px;
+  z-index: 2;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 0 2px var(--bar-bg);
+  transform: scale(0);
+  transition: transform 0.25s var(--ease);
+}
+
+.tab[data-locked] .tab-dot {
+  display: none;
+}
+
+.tab.has-new .tab-dot {
+  transform: scale(1);
+}
+
+/* The story tab's icon faces the other way */
+.tab-icon--mirror svg {
+  transform: scaleX(-1);
+}
+
+/* Like a chat in WhatsApp: no tab bar, the box to write sits where the bar was, and a back button at the top */
+body[data-page="chat"] .tab-bar {
+  display: none;
+}
+
+body[data-page="chat"] .app {
+  inset: 0;
+}
+
+/* The chat opens like every screen (shell.css): its title, status and messages come in from the left. The box to write takes the bar's place at once, right where the bar was: the pill stays
+   and only what is inside it (the field and its buttons) fades in, so the bar's icons seem to turn into the field. Going
+   back is the same move the other way (the tab icons fade in, see .tab-bar.is-returning in shell.css). */
+.page--chat.is-active[data-enter],
+.page--chat.is-active {
+  animation: none;
+}
+
+.page--chat.is-active > :not(.chat-compose) {
+  animation: pageInFromLeft 0.32s var(--ease) backwards;
+}
+
+.page--chat.is-active .chat-compose > * {
+  animation: pageIn 0.18s ease-out both;
+}
+
+/* As wide as the tab bar (five 52px tabs, four 6px gaps and its padding) and as far from the bottom edge */
+.page--chat .chat-compose {
+  align-self: center;
+  width: calc(5 * 52px + 4 * 6px + 14px);
+  max-width: calc(100% - 24px);
+  margin: 6px 0 calc(14px + var(--safe-bottom));
+}
+
+/* With the keyboard up the chat fits exactly in what is still visible, so its title stays on screen and the box to
+   write sits right on the keyboard, whether the phone shrinks the page or slides it up (keyboard.js) */
+body.keyboard-open[data-page="chat"] .app {
+  top: var(--vv-top, 0px);
+  bottom: auto;
+  height: var(--vv-height, 100%);
+}
+
+body.keyboard-open[data-page="chat"] .theme-toggle {
+  top: calc(24px + var(--safe-top) + var(--vv-top, 0px));
+}
+
+/* With the keyboard up the box to write needs no room for the phone's bottom edge (the keyboard covers it) */
+body.keyboard-open[data-page="chat"] .page--chat .chat-compose {
+  margin-bottom: 8px;
+}
+
+.chat-back[hidden] {
+  display: none;
+}
+
+/* A photo fills its bubble edge to edge and is shown whole, with the time laid over its corner, like WhatsApp */
+.chat-bubble.has-photo {
+  position: relative;
+  /* With overflow hidden a flex item may shrink below its content: the list must never squeeze the picture */
+  flex-shrink: 0;
+  /* The picture and its words stack, so the bubble is only as wide as the picture */
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  padding: 0;
+  border: 0;
+  /* The picture is clipped by the bubble's own rounded corners, so no frame shows around it */
+  overflow: hidden;
+}
+
+.chat-bubble.has-photo.has-caption {
+  padding-bottom: 6px;
+}
+
+.chat-photo {
+  display: block;
+  /* As wide as it can be without ever being taller than 340px, so no part of the picture is cut */
+  width: min(250px, 66vw, calc(340px * var(--ratio, 1)));
+  aspect-ratio: var(--ratio, 1);
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+.chat-bubble.has-photo .chat-text {
+  padding: 4px 8px 0;
+}
+
+/* A photo with no words: the time lies over its bottom right corner on a soft shade, as in WhatsApp */
+.chat-bubble.has-photo:not(.has-caption)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 44px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent);
+  pointer-events: none;
+}
+
+.chat-bubble.has-photo:not(.has-caption) .chat-time {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  z-index: 1;
+  float: none;
+  margin: 0;
+  color: #fff;
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.5);
+}

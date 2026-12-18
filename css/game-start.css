@@ -1,0 +1,247 @@
+/* css/game-start.css
+   The heart game start screen: the house, the result of the last round, the play button, and the round counters. */
+
+/* The middle of the start screen: the house with its line, with the same room above it (the spacer) as below it (the
+   result's room), so the house stays in the middle between the title and the button */
+.game-stage {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 16px 0 0;
+}
+
+.game-spacer {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+/* Under the house, above the play button: the result of the last round sits exactly in the middle of this room */
+.game-result-slot {
+  flex: 1 1 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  width: 100%;
+  padding: 0 8px;
+}
+
+.game-stage .game-goal {
+  margin-top: 0;
+}
+
+/* The play button is kept at the bottom of the screen */
+.game-start-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-result {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--champagne);
+  text-align: center;
+}
+
+.game-start {
+  min-width: 170px;
+}
+
+.game-box--round {
+  height: 100%;
+  min-height: 0;
+  gap: 10px;
+}
+
+.game-screen:has(.game-box--round) {
+  overflow: hidden;
+}
+
+.game-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-self: stretch;
+}
+
+.game-hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.game-hud-level {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+}
+
+.game-hud-level span {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+/* The level in rose, no bigger than the points beside it */
+.game-hud-level b {
+  direction: ltr;
+  font-size: 1.05rem;
+  color: var(--rose);
+}
+
+.game-hud-level small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* The points: a 36px circle like the theme button, with only the number in it */
+.game-hud-score {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--champagne) 35%, transparent);
+}
+
+.game-hud-score b {
+  font-size: 0.95rem;
+  line-height: 1;
+  color: var(--champagne);
+  direction: ltr;
+}
+
+.game-hud-timer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  direction: ltr;
+}
+
+.game-hud-timer span {
+  min-width: 34px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.game-hud-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--raised);
+  overflow: hidden;
+}
+
+.game-hud-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--rose);
+  transform: scaleX(0);
+  transform-origin: right;
+}
+
+.game-field {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  /* Hearts enter from above the field: they are cut at its edge */
+  overflow: clip;
+  contain: paint;
+  touch-action: manipulation;
+  /* A heart that reaches the bottom melts away softly before the edge, like the lists of the app do at their edge,
+     so the field never looks like it is cut off in a line. The fade ends at the ground: a whole heart is gone by the
+     time it touches it (heart-game.js) */
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 84px), transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 84px), transparent 100%);
+}
+
+.game-heart {
+  position: absolute;
+  top: -44px;
+  width: 44px;
+  height: 44px;
+  transition: transform 0.25s, opacity 0.25s;
+}
+
+.game-heart svg,
+.game-legend-kind svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--heart-color);
+}
+
+.game-heart--rose {
+  --heart-color: var(--rose);
+}
+
+.game-heart--violet {
+  --heart-color: #b9a3e3;
+}
+
+.game-heart--gold {
+  --heart-color: var(--gold);
+}
+
+.game-heart--broken,
+.game-heart--broken.is-tint-grey {
+  --heart-color: #8a7c7e;
+}
+
+.game-heart--broken.is-tint-rose {
+  --heart-color: var(--rose);
+}
+
+.game-heart--broken.is-tint-violet {
+  --heart-color: #b9a3e3;
+}
+
+.game-heart--broken.is-tint-gold {
+  --heart-color: var(--gold);
+}
+
+/* Filled like any other heart, and split down the middle by a wide crack in the colour of the page */
+.game-heart-crack {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.game-heart.is-caught {
+  transform: scale(1.8);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.game-points {
+  position: absolute;
+  z-index: 1;
+  width: 44px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--champagne);
+  pointer-events: none;
+  animation: gamePoints 0.7s var(--ease) forwards;
+}
+
+.game-points.is-minus {
+  color: var(--muted);
+}
+
+@keyframes gamePoints {
+  to {
+    transform: translateY(-34px);
+    opacity: 0;
+  }
+}

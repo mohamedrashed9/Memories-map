@@ -1,0 +1,351 @@
+/* css/year.css
+   Our Year (year.js): the strip of months, the year's banner in a double gold frame, the cards in two columns, the
+   bars of each month, and a month's own head, game box and photos. */
+
+.year-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px 0;
+}
+
+/* ---------- The strip of months: the same dark pill as the home months, a wine pill under the picked one ---------- */
+
+.year-months {
+  position: relative;
+  flex: none;
+  padding: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--raised);
+  border: 1px solid color-mix(in srgb, var(--gold-dark) 55%, transparent);
+}
+
+/* The months scroll sideways inside the box; the track reaches 14px past it so the ink has room (as .menu-taste-track) */
+.year-months-track {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  margin: -14px;
+  padding: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  -webkit-mask: linear-gradient(to right, transparent 14px, #000 calc(14px + var(--fade-left, 0px)), #000 calc(100% - 14px - var(--fade-right, 0px)), transparent calc(100% - 14px));
+}
+
+.year-months-track::-webkit-scrollbar {
+  display: none;
+}
+
+.year-month {
+  flex: none;
+  min-height: var(--pill-height);
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--text);
+  font-size: var(--pill-font);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.year-month[aria-checked="true"] {
+  background: var(--tab-current);
+  color: var(--on-accent);
+}
+
+.year-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+  overflow-y: auto;
+}
+
+/* ---------- The year's banner ---------- */
+
+.year-banner {
+  flex: none;
+  position: relative;
+  padding: 18px 20px 16px;
+  border-radius: 30px;
+  background: var(--bar-bg);
+  color: var(--bar-ink);
+  text-align: center;
+  /* Two gold frames: one on the edge, a thinner one inside it */
+  box-shadow: inset 0 0 0 2px var(--champagne), inset 0 0 0 9px var(--bar-bg), inset 0 0 0 10px color-mix(in srgb, var(--champagne) 80%, transparent),
+    0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* A heart between two short gold lines */
+.year-banner-heart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.year-banner-heart::before,
+.year-banner-heart::after {
+  content: "";
+  width: 64px;
+  height: 1.5px;
+  background: linear-gradient(to var(--line-to, left), transparent, var(--gold-dark));
+}
+
+.year-banner-heart::after {
+  --line-to: right;
+}
+
+.year-banner-heart svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--rose-deep);
+}
+
+.year-banner-label {
+  margin-top: 6px;
+  font-size: var(--fs-sub);
+  color: color-mix(in srgb, var(--bar-ink) 72%, transparent);
+}
+
+.year-banner-year {
+  font-size: 2.6rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--tab-current);
+}
+
+.year-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid color-mix(in srgb, var(--gold-dark) 35%, transparent);
+}
+
+.year-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.year-stat + .year-stat {
+  border-inline-start: 1px solid color-mix(in srgb, var(--gold-dark) 35%, transparent);
+}
+
+.year-stat-number {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.year-stat-label {
+  font-size: var(--fs-sub);
+  color: color-mix(in srgb, var(--bar-ink) 72%, transparent);
+}
+
+/* ---------- The cards: two to a row, all the same size ---------- */
+
+.year-cards {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.year-card {
+  --tone: var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 10%, var(--surface)), var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 40%, transparent);
+  text-align: start;
+}
+
+.year-card--food { --tone: var(--rose); }
+.year-card--outing { --tone: var(--leaf-green); }
+.year-card--photos { --tone: var(--gold); }
+.year-card--game { --tone: var(--tone-letters); }
+
+.year-card-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 60%, transparent);
+  color: var(--tone);
+}
+
+.year-card-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.year-card-label,
+.year-card-note,
+.year-box-note {
+  font-size: var(--fs-sub);
+  color: var(--muted);
+}
+
+.year-card-value {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+/* ---------- The bars of each month: one colour, the busiest month stands out ---------- */
+
+.year-chart,
+.year-game,
+.year-photos {
+  flex: none;
+  padding: 16px 18px;
+  border-radius: 26px;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.year-chart-head,
+.year-photos-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.year-chart-title,
+.year-box-title {
+  font-size: var(--fs-box-title);
+  font-weight: 800;
+}
+
+.year-chart-best {
+  font-size: var(--fs-sub);
+  color: var(--muted);
+}
+
+/* January on the left, as the numbers under the bars read */
+.year-bars {
+  direction: ltr;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 4px;
+  height: 130px;
+  margin-top: 14px;
+}
+
+.year-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-height: 0;
+}
+
+.year-bar-fill {
+  width: min(100%, 22px);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--champagne) 35%, transparent);
+}
+
+.year-bar.is-best .year-bar-fill {
+  background: var(--champagne);
+}
+
+.year-bar-month {
+  font-size: var(--fs-caption);
+  color: var(--muted);
+}
+
+.year-bar.is-best .year-bar-month {
+  color: var(--text);
+  font-weight: 800;
+}
+
+/* ---------- A month ---------- */
+
+.year-month-head {
+  flex: none;
+  padding: 16px 20px;
+  border-radius: 26px;
+  background: var(--bar-bg);
+  color: var(--bar-ink);
+  text-align: center;
+}
+
+.year-month-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.year-month-line {
+  font-size: var(--fs-sub);
+  color: color-mix(in srgb, var(--bar-ink) 72%, transparent);
+}
+
+.year-game-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: var(--fs-body);
+}
+
+.year-game-row + .year-game-row {
+  border-top: 1px solid var(--line);
+}
+
+.year-game-points {
+  font-weight: 800;
+}
+
+.year-photos-count {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--rose-soft);
+  color: var(--rose);
+  font-size: var(--fs-sub);
+  font-weight: 800;
+}
+
+.year-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.year-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.year-photos-all {
+  margin-top: 14px;
+}
+
+html[data-theme="light"] .year-card-icon {
+  color: color-mix(in srgb, var(--tone) 60%, #000);
+}

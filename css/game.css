@@ -1,0 +1,381 @@
+/* css/game.css
+   The heart game: the game screen, its top bar (the score of the week and the rules button) and the round buttons. */
+
+/* The game fills the whole screen above the pages, but under the tab bar so the tabs stay in reach */
+.game-screen {
+  position: fixed;
+  /* Down to the bottom of the screen, under the floating tab bar, so the map never shows below the game */
+  inset: 0;
+  z-index: 40;
+  width: min(100%, 480px);
+  margin-inline: auto;
+  padding: calc(var(--safe-top) + 14px) 16px calc(var(--tab-bar-height) + var(--safe-bottom) + 8px);
+  background: var(--ink);
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+/* Opened and closed like the coupon wallet, as every screen is (shell.css): in from the left, back out to it */
+.game-screen:not([hidden]) {
+  animation: pageInFromLeft 0.32s var(--ease) backwards;
+}
+
+/* Closed (Back, the home tab or another page). Its length matches GAME_EXIT_MS in game-config.js */
+.game-screen.is-leaving {
+  pointer-events: none;
+  animation: screenOut 0.32s var(--ease) forwards;
+}
+
+@keyframes screenOut {
+  to {
+    opacity: 0;
+    transform: translateX(-44px);
+  }
+}
+
+.game-screen[hidden] {
+  display: none;
+}
+
+/* The theme button fades out while the game is open and back in as it closes, instead of popping */
+.theme-toggle {
+  transition: opacity 0.26s var(--ease), visibility 0s;
+}
+
+body.game-open .theme-toggle,
+body.game-open .sound-toggle {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s ease, visibility 0s 0.15s;
+}
+
+.game-screen .game-box {
+  min-height: 100%;
+}
+
+.game-box--start {
+  gap: 0;
+  padding-bottom: 16px;
+}
+
+.game-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  align-self: stretch;
+}
+
+/* On the start screen the trophy (the score of the week) sits exactly where the game button is on the home page, and
+   the bulb where the theme button is (the theme button steps aside while the game is open) */
+.game-scores,
+.game-rules {
+  position: fixed;
+  top: calc(var(--safe-top) + 24px);
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+}
+
+.game-scores {
+  inset-inline-start: calc(max(0px, (100vw - 480px) / 2) + 20px);
+}
+
+.game-rules {
+  inset-inline-end: calc(max(0px, (100vw - 480px) / 2) + 20px);
+}
+
+.game-score-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: min(100%, 300px);
+  margin-top: 14px;
+}
+
+.game-score-row {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 12px 8px;
+  border-radius: 16px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.game-score-row b {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+/* Whoever is ahead this week is drawn in gold */
+.game-score-row.is-ahead {
+  background: color-mix(in srgb, var(--gold) 16%, transparent);
+  color: var(--text);
+}
+
+.game-score-row.is-ahead b {
+  color: var(--gold-light);
+}
+
+html[data-theme="light"] .game-score-row.is-ahead b {
+  color: var(--gold-dark);
+}
+
+.game-box--start .game-bar {
+  min-height: 44px;
+}
+
+/* The round buttons of the game: the rules bulb on the start screen, the stop button during a round */
+.game-round-button {
+  display: grid;
+  place-items: center;
+  /* The same size as the round buttons in the top corners of every page, so they sit in exactly the same place */
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--champagne) 35%, transparent);
+  background: var(--surface);
+  color: var(--champagne);
+}
+
+.game-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-title {
+  margin-top: 12px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-size: 2.8rem;
+  line-height: 1.1;
+  color: var(--gold-shine);
+  direction: ltr;
+}
+
+.game-goal {
+  max-width: 30ch;
+  margin-top: 10px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.game-house-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 300px);
+  margin-top: 20px;
+  padding: 20px 24px 16px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.game-house-build {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 220px;
+}
+
+.game-house-roof svg {
+  display: block;
+  width: 236px;
+  height: 64px;
+}
+
+.game-roof {
+  fill: var(--raised);
+  stroke: var(--champagne);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.game-door {
+  fill: var(--ink);
+  stroke: var(--champagne);
+  stroke-width: 1.2;
+}
+
+.game-house {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  width: 100%;
+  direction: ltr;
+}
+
+.game-house i {
+  height: 26px;
+  border-radius: 5px;
+  border: 1.5px dashed color-mix(in srgb, var(--champagne) 35%, transparent);
+}
+
+.game-house i.is-built {
+  border: 0;
+  background: var(--rose);
+}
+
+.game-house i.is-sealed {
+  border: 0;
+  background: var(--gold);
+}
+
+.game-house-count {
+  margin-top: 12px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.game-house-key {
+  display: flex;
+  gap: 14px;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.game-house-key span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.game-house-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--rose);
+}
+
+.game-house-key i.is-sealed {
+  background: var(--gold);
+}
+
+/* She ate a broken heart: the field dims and a skull drops in */
+.game-death {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  font-size: 5rem;
+  background: color-mix(in srgb, var(--ink) 65%, transparent);
+  animation: gameDeath 0.45s cubic-bezier(0.34, 1.5, 0.64, 1) backwards;
+}
+
+@keyframes gameDeath {
+  from {
+    opacity: 0;
+    font-size: 2rem;
+  }
+}
+
+/* The score of the week: two totals face to face, the leader's in gold, and one short row for every week before */
+.score-range {
+  margin: 2px 0 14px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.score-duel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  width: 100%;
+}
+
+.score-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 8px 12px;
+  border-radius: 20px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.score-side.is-ahead {
+  background: color-mix(in srgb, var(--gold) 16%, var(--raised));
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+}
+
+.score-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.score-points {
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.score-weeks {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.score-verdict {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.score-sub {
+  align-self: stretch;
+  margin: 16px 0 4px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: start;
+}
+
+.score-past {
+  width: 100%;
+  max-height: 30dvh;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.score-past li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 2px;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+}
+
+.score-past-range {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.score-pair {
+  display: flex;
+  gap: 6px;
+}
+
+.score-pair span {
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.score-pair span.is-ahead {
+  background: color-mix(in srgb, var(--gold) 20%, transparent);
+  font-weight: 800;
+}

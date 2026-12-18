@@ -1,0 +1,594 @@
+/* css/trash.css
+   The trash button of the home map (a bottle), the timeline (a bottle) and the photo album (the top-right corner),
+   and the full page with what was deleted. */
+
+.trash-button[hidden] {
+  display: none;
+}
+
+/* On the map the trash is a bottle in the sea (sea-trash.js: it dives while the map scrolls and surfaces elsewhere) */
+.sea-trash {
+  position: absolute;
+  z-index: 4;
+  left: 70%;
+  top: 46%;
+  width: 52px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  transition: opacity 0.5s ease;
+}
+
+/* Every other trash is the same bottle, floating at the bottom left of its page, in the row of the add button above the
+   tab bar (the photo album keeps its bin) */
+.page-bottle {
+  position: absolute;
+  z-index: 60;
+  bottom: 12px;
+  left: 18px;
+  width: 58px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.sea-trash[hidden],
+.page-bottle[hidden] {
+  display: none;
+}
+
+.page-bottle svg,
+.sea-trash svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.sea-glass {
+  fill: color-mix(in srgb, var(--rose) 34%, var(--surface));
+  stroke: var(--champagne);
+  stroke-width: 1.6;
+}
+
+.sea-cork {
+  fill: var(--champagne);
+}
+
+.sea-paper {
+  fill: #f6ecdf;
+}
+
+.sea-ink,
+.sea-shine {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+}
+
+.sea-shine {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 2;
+}
+
+/* Under the water while the map moves; then it comes up out of it, neck first */
+.sea-trash.is-under {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Turned about the middle of the bottle: -38deg there stands it upright, neck up */
+.sea-rise {
+  transform-origin: 36px 34px;
+}
+
+.is-under .sea-rise {
+  transform: translateY(46px);
+  transition: transform 0.32s cubic-bezier(0.45, 0, 0.55, 1);
+}
+
+.sea-ripple {
+  fill: none;
+  stroke: var(--champagne);
+  stroke-width: 1.2;
+  opacity: 0;
+  transform-origin: 36px 38px;
+}
+
+@keyframes sea-ripple {
+  from {
+    opacity: 0.8;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* The water line stands still; only the bottle moves on it */
+.sea-wave {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.sea-wave--low {
+  opacity: 0.45;
+  stroke-width: 1.5;
+}
+
+/* It bobs and rocks on the water (sea-trash.js gives each surfacing its own pace and swing); only the drawing moves,
+   the button stays put under the finger */
+.sea-float {
+  transform-origin: 36px 37px;
+  animation: sea-bob var(--bob-time, 3.2s) ease-in-out infinite;
+}
+
+@keyframes sea-bob {
+  0%,
+  100% {
+    transform: translateY(-1.5px) rotate(calc(var(--bob-swing, 7deg) * -1));
+  }
+  50% {
+    transform: translateY(3px) rotate(var(--bob-swing, 7deg));
+  }
+}
+
+.sea-drop {
+  fill: var(--champagne);
+  opacity: 0;
+}
+
+/* The trash is a page of its own: the sheet stretched over the whole screen, sliding up, its X in the top left corner */
+.sheet.sheet--page {
+  top: 0;
+  left: 0;
+  translate: none;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: calc(var(--safe-top) + 22px) 16px calc(var(--safe-bottom) + 12px);
+  border-radius: 0;
+  overflow: hidden;
+  border: 0;
+  /* The app's deep ground with a soft wine glow from the top */
+  background:
+    radial-gradient(420px 320px at 50% 0%, color-mix(in srgb, var(--tab-current) 45%, transparent), transparent 75%),
+    var(--ink);
+}
+
+html[data-theme="light"] .sheet.sheet--page {
+  background: radial-gradient(420px 320px at 50% 0%, var(--rose-soft), transparent 75%), var(--ink);
+}
+
+.sheet.sheet--page[open] {
+  animation: pageInFromLeft 0.32s var(--ease);
+}
+
+.sheet.sheet--page.is-closing {
+  animation: screenOut 0.32s var(--ease) forwards;
+}
+
+/* On a full screen the X is on the right and the theme button on the left (popups keep their X on the left) */
+.sheet--page .sheet-close {
+  right: calc(max(0px, (100vw - 480px) / 2) + 20px);
+  left: auto;
+  top: calc(var(--safe-top) + 24px);
+  width: 36px;
+  height: 36px;
+  background: var(--surface);
+  color: var(--champagne);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--champagne) 45%, transparent);
+}
+
+.sheet--page #sheet-body {
+  height: 100%;
+  overflow: visible;
+}
+
+.trash-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 456px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+/* Room to scroll the last row up above the floating buttons */
+.trash-page:has(.trash-bar:not([hidden])) .trash-list {
+  padding-bottom: 68px;
+}
+
+.trash-title {
+  /* Level with the X, and clear of it on both sides */
+  padding: 0 46px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 2;
+}
+
+/* The photos' trash has the title card of the app's pages, between the X and the theme button */
+.trash-head.page-head {
+  margin-top: 0;
+}
+
+.trash-note {
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.trash-list {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin: 18px 0 0;
+  padding: 0 0 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.trash-empty {
+  margin: auto;
+  /* Sits above the middle of the screen: dead centre under the title reads as low */
+  padding-bottom: 22vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.8;
+  animation: trashEmptyIn 0.25s ease-out;
+}
+
+.trash-empty b {
+  margin: 14px 0 4px;
+  color: var(--text);
+  font-size: 1.15rem;
+}
+
+.trash-art {
+  width: 190px;
+  height: 150px;
+}
+
+/* The empty trash's bottle moves like the map's, about its own middle */
+.trash-art .sea-rise {
+  transform-origin: 95px 74px;
+}
+
+.trash-art .sea-float {
+  transform-origin: 95px 112px;
+}
+
+.trash-art .sea-ripple {
+  transform-origin: 95px 120px;
+}
+
+.trash-art-glow {
+  fill: var(--rose);
+  opacity: 0.12;
+}
+
+.trash-art-wave {
+  fill: none;
+  stroke: var(--rose);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.trash-item {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  text-align: start;
+}
+
+.trash-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.trash-thumb {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.trash-thumb--icon {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, var(--gold) 14%, transparent);
+  color: var(--gold);
+}
+
+.trash-thumb--icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+}
+
+.trash-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.55;
+}
+
+.trash-info b {
+  overflow-wrap: anywhere;
+  font-size: 0.86rem;
+}
+
+.trash-info span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.trash-row > .trash-left {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--champagne);
+  font-size: 0.7rem;
+}
+
+.trash-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.trash-action {
+  --act: var(--action-add);
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--act) 16%, var(--surface));
+  color: var(--act);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Low to look at, still easy to tap */
+.trash-action::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0;
+}
+
+.trash-action--delete {
+  --act: var(--action-delete);
+}
+
+.trash-action svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trash-confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--scrim);
+  backdrop-filter: blur(4px);
+}
+
+.trash-confirm-card {
+  width: min(100%, 320px);
+  padding: 22px 18px 18px;
+  border: 1px solid color-mix(in srgb, var(--champagne) 20%, transparent);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+}
+
+.trash-confirm-card .pill-button {
+  padding-inline: 6px;
+}
+
+.trash-confirm-card .sheet-box-title {
+  margin-top: 10px;
+}
+
+/* Leaving (trash.js moves it): brought back it flashes green on its way home */
+.trash-item.is-restoring,
+.trash-item.is-removing {
+  pointer-events: none;
+}
+
+.trash-item.is-restoring {
+  border-color: var(--action-add);
+  background: color-mix(in srgb, var(--action-add) 22%, var(--raised));
+}
+
+@keyframes trashEmptyIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The photos' trash is a grid, as the bin of an Android gallery (trash.js): tap to tick, two buttons under it */
+.trash-list.trash-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-content: start;
+  gap: 6px;
+}
+
+.trash-item.trash-tile {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+}
+
+.trash-tile-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.trash-tile-button img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.15s ease-out;
+}
+
+/* How many days are left, along the bottom of the photo over a soft dark fade */
+.trash-tile-days {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 18px 4px 6px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.trash-tile-button[aria-pressed="true"] img {
+  transform: scale(0.86);
+  border-radius: 10px;
+}
+
+/* The box that is ticked, the same as the album's */
+.trash-check {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid color-mix(in srgb, var(--champagne) 60%, transparent);
+  border-radius: 7px;
+}
+
+.trash-tile-button .trash-check {
+  position: absolute;
+  z-index: 1;
+  right: 6px;
+  top: 6px;
+  border-color: #fff;
+  background: rgba(20, 12, 15, 0.3);
+}
+
+.trash-item.is-picked .trash-check {
+  border-color: var(--tab-current);
+  background: var(--tab-current);
+  color: var(--on-accent);
+}
+
+.trash-item.is-picked .trash-check::after {
+  content: "✓";
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.trash-item.trash-tile.is-picked .trash-check {
+  border-color: #fff;
+}
+
+/* While several are chosen the rows' own buttons step aside for the two under the list */
+.trash-page.is-picking .trash-item > .trash-actions {
+  display: none;
+}
+
+.trash-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding: 0 4px;
+}
+
+.trash-tools[hidden] {
+  display: none;
+}
+
+.trash-tools + .trash-list {
+  margin-top: 8px;
+}
+
+.trash-all {
+  min-height: 32px;
+  color: var(--cta);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.trash-picked {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* The two buttons float over the bottom of the photos, which run on under them */
+.trash-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 10px 0 calc(var(--safe-bottom) + 6px);
+}
+
+.trash-bar[hidden] {
+  display: none;
+}
+
+.trash-bar .trash-action {
+  height: 42px;
+}
+
+.trash-bin-art {
+  width: 76px;
+  height: 76px;
+  fill: none;
+  stroke: var(--champagne);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.8;
+}
+
+html[data-theme="light"] .trash-bin-art {
+  stroke: var(--gold-dark);
+}

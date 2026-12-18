@@ -1,0 +1,601 @@
+/* css/base.css
+   Fonts, colour tokens (dark and light), the reset, the shared pill buttons and the confetti. */
+
+@font-face {
+  font-family: "Cairo";
+  src: url("../fonts/Cairo-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cairo";
+  src: url("../fonts/Cairo-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Cairo";
+  src: url("../fonts/Cairo-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Playfair Display";
+  src: url("../fonts/PlayfairDisplay-SemiBoldItalic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Amiri";
+  src: url("../fonts/Amiri-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Great Vibes";
+  src: url("../fonts/GreatVibes-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+:root {
+  --ink: #140d10;
+  /* The wine glow behind the cover scenes */
+  --intro-glow: #2b1020;
+  /* The gold of the cover's and sign-in screen's writing (the light look deepens it) */
+  --scene-shine: #fbf0da;
+  --surface: #1d1417;
+  --raised: #291d21;
+  --line: rgba(255, 232, 220, 0.1);
+  /* The squares of the map: a little stronger than --line so the grid reads on a phone screen */
+  --map-grid: rgba(255, 232, 220, 0.14);
+  --text: #f6eee8;
+  --muted: #a99a9b;
+  --rose: #e0506a;
+  --action-add: var(--leaf-green);
+  --action-edit: var(--gold);
+  --action-delete: #e07a88;
+  --rose-soft: rgba(224, 80, 106, 0.16);
+  --champagne: #e8cfa6;
+  /* Surfaces that are paper or ivory in the light look and deep wine-black in the dark look */
+  --bar-bg: #f6eee4;
+  --bar-ink: #4a3036;
+  --paper: #241a1d;
+  --paper-ink: #f6eee8;
+  /* White on the rose and wine buttons, the pill that fills the tab bar, and the current tab */
+  --on-accent: #fff;
+  --cta: #d04561;
+  --tab-current: #6b1d2e;
+  /* The two ends of each letter card's tint */
+  --deck-0-from: #2e2025;
+  --deck-0-to: #1d1417;
+  --deck-1-from: #30231e;
+  --deck-1-to: #1d1417;
+  --deck-2-from: #2a2030;
+  --deck-2-to: #1d1417;
+  --scrim: rgba(10, 6, 8, 0.7);
+
+  /* Names the scripts read (the scratch foil, the confetti and the heart colours) */
+  --gold: #e8cfa6;
+  --gold-light: #f3e2c4;
+  --gold-shine: #fbf0da;
+  --gold-dark: #8a6a3a;
+  --ink-rose: #e0506a;
+  --rose-deep: #b83850;
+  --leaf-green: #8fb59a;
+
+  --font-ui: "Cairo", system-ui, sans-serif;
+  --font-name: "Playfair Display", Georgia, serif;
+  --font-script: "Great Vibes", "Playfair Display", cursive;
+  --font-letter: "Amiri", "Cairo", serif;
+
+  --radius-s: 14px;
+  --radius-l: 32px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --tab-bar-height: 90px;
+  /* Android browsers already start the page below the status bar, so only iOS (translucent bar) needs the inset */
+  --safe-top: 0px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  /* Where every button floating above the tab bar sits: the same space from the bar on every screen */
+  --above-bar: calc(var(--tab-bar-height) + var(--safe-bottom) + 12px);
+  /* The one size of every pill button in the app (save, cancel, send, delete, restore...) */
+  --pill-height: 36px;
+  --pill-pad: 16px;
+  --pill-font: 0.82rem;
+  --pill-icon: 16px;
+  --pill-gap: 7px;
+  /* The one size of every floating round button above the tab bar, and of the icon in it */
+  --float-size: 42px;
+  --float-icon: 23px;
+  /* The one ladder of text sizes: a box's title, its text, the line under it and the smallest note */
+  --fs-box-title: 1rem;
+  --fs-body: 0.88rem;
+  --fs-sub: 0.78rem;
+  --fs-caption: 0.68rem;
+}
+
+@supports (-webkit-touch-callout: none) {
+  :root {
+    --safe-top: env(safe-area-inset-top, 0px);
+  }
+}
+
+/* The Android app draws the page under the status bar too (main.js marks it). The bar's inset already leaves air
+   under its icons, so 12px of it are given back: the header sits close under the bar instead of a whole gap lower */
+html.is-app {
+  --safe-top: max(0px, env(safe-area-inset-top, 0px) - 12px);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  color-scheme: dark;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-touch-callout: none;
+}
+
+/* Nothing on screen can be highlighted or dragged out; only the note field stays editable */
+*,
+*::before,
+*::after {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ol,
+ul {
+  list-style: none;
+}
+
+/* No focus frame anywhere (it showed around the X of a popup and around the photos): the owner's choice */
+:focus,
+:focus-visible {
+  outline: none;
+}
+
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Floating hearts: they rise behind the pages, and only move once the story is shown */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  transition: opacity 0.6s ease;
+}
+
+body.is-away .ambient-bg,
+body.is-away .page-bottle,
+body.is-away .sea-trash {
+  opacity: 0;
+  transition: none;
+}
+
+.particle {
+  position: absolute;
+  bottom: -20px;
+  color: var(--gold-light);
+  opacity: 0.4;
+  animation: floatUp linear infinite;
+}
+
+body:not(.story-open) .particle {
+  animation-play-state: paused;
+}
+
+/* Home's floating hearts never show through the cover: they fade in once it is opened */
+body:not(.story-open) .ambient-bg {
+  opacity: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.2);
+    opacity: 0;
+  }
+}
+
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pill-gap);
+  height: var(--pill-height);
+  min-height: var(--pill-height);
+  padding: 0 var(--pill-pad);
+  border-radius: 999px;
+  background: var(--rose);
+  color: var(--on-accent);
+  font-size: var(--pill-font);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: transform 0.15s var(--ease);
+}
+
+.pill-button svg {
+  flex: none;
+  width: var(--pill-icon);
+  height: var(--pill-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pill-button:active {
+  transform: scale(0.96);
+}
+
+/* Every coloured button in the app is quiet: a soft tint of their colour with a thin ring and the colour in the
+   words, instead of a loud solid fill. The kind of action still shows (gold adds and edits, rose deletes) */
+.pill-button:not(.pill-button--quiet) {
+  --action: var(--rose);
+  background: color-mix(in srgb, var(--action) 14%, transparent);
+  color: var(--action);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--action) 42%, transparent);
+}
+
+.pill-button.is-add {
+  --action: var(--action-add);
+}
+
+.pill-button.is-edit {
+  --action: var(--action-edit);
+}
+
+.pill-button.is-delete {
+  --action: var(--action-delete);
+}
+
+.pill-button--quiet {
+  background: var(--raised);
+  color: var(--text);
+}
+
+/* A quiet delete (the "no, not yet" side stays quiet, but a quiet delete still says it is a delete) */
+.pill-button.pill-button--quiet.is-delete {
+  background: color-mix(in srgb, var(--action-delete) 16%, var(--raised));
+  color: var(--action-delete);
+}
+
+.pill-button[hidden] {
+  display: none;
+}
+
+.confetti-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -24px;
+  left: var(--x);
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--color);
+  animation: confettiFall var(--fall) cubic-bezier(0.3, 0.6, 0.6, 1) var(--delay) both;
+}
+
+.confetti-heart {
+  width: 16px;
+  height: 16px;
+  background: none;
+}
+
+.confetti-heart svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--color);
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translate(var(--drift), 110vh) rotate(var(--spin));
+  }
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  /* The memories' gold on the map: a warm honey, not the brown the deep gold turns into here */
+  --pin-gold: #eeb75e;
+  --ink: #f6eee4; /* The same cream as the title cards of the dark look */
+  --surface: #ffffff;
+  --raised: #f3ebe2;
+  --line: rgba(60, 30, 40, 0.12);
+  --map-grid: rgba(107, 29, 46, 0.17);
+  --text: #2a1a1e;
+  --muted: #7d6a6e;
+  --rose: #c93b57;
+  --action-add: #4f8a62;
+  --action-edit: var(--gold-dark);
+  --action-delete: #b9485b;
+  --rose-soft: rgba(201, 59, 87, 0.12);
+  --champagne: #92640f;
+  /* The pale gold of the dark look disappears on ivory and white: a deep amber here (the dark cards of this look take
+     the pale one back, below) */
+  --gold: #a87310;
+  --gold-dark: #875b0e;
+  --bar-bg: #2b1e22;
+  --bar-ink: #eadcd2;
+  --paper: #f6eee4;
+  --paper-ink: #2a1a1e;
+  --deck-0-from: #f6cfd8;
+  --deck-0-to: #fff6f7;
+  --deck-1-from: #f7dcb6;
+  --deck-1-to: #fffaf1;
+  --deck-2-from: #dccdf2;
+  --deck-2-to: #faf7fe;
+  --scrim: rgba(60, 30, 40, 0.45);
+  /* The cover follows the look too: ivory with a pale rose glow, and a deeper gold so the writing stays readable */
+  --intro-glow: #f6dfe3;
+  --scene-shine: #a9772c;
+}
+
+/* Writing and marks on the cards that stay dark in the light look */
+html[data-theme="light"] .page-head,
+html[data-theme="light"] .tab-bar {
+  --gold: #e8cfa6;
+  --champagne: #e8cfa6;
+}
+
+/* Soft shadows suit the light page better than the deep black ones of the dark look */
+html[data-theme="light"] .tab-bar,
+html[data-theme="light"] .deck-card,
+html[data-theme="light"] .album-print {
+  box-shadow: 0 12px 30px rgba(60, 30, 40, 0.18);
+}
+
+/* The pale gold of the dark look disappears on ivory, so the date picker uses the deep gold there */
+/* On ivory a white or cream box has no edge of its own: the same gold line as the round buttons */
+html[data-theme="light"] :is(.album-tabs, .menu-taste, .menu-picker, .story-bar, .letters-progress-row, .partner-coupon) {
+  border: 1px solid color-mix(in srgb, var(--champagne) 45%, transparent);
+}
+html[data-theme="light"] .date-day.is-today,
+html[data-theme="light"] .date-pick.is-current {
+  border-color: var(--gold-dark);
+}
+
+/* The scrolling lists melt away softly at an edge with more beyond it, like the chat (js/scroll-fade.js sets how far) */
+@property --fade-top {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-bottom {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.timeline,
+.games-body,
+.jar-body,
+.year-content,
+.recipes-body,
+.recipe-body,
+.occasions-list,
+.wallet-list,
+.score-past,
+.menu-results,
+.album-view,
+.chat-album-grid,
+.trash-list,
+.date-pick-grid,
+#sheet-body {
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent);
+  transition: --fade-top 0.2s ease-out, --fade-bottom 0.2s ease-out;
+}
+
+/* ---------- Segmented switches: the bottom tab bar's ink runs under the picked option (segmented-slide.js) ---------- */
+
+.menu-taste,
+.album-tabs,
+.menu-segment,
+.plan-kinds {
+  position: relative;
+}
+
+.seg-ink {
+  position: absolute;
+  inset: -14px;
+  z-index: 0;
+  filter: url(#goo);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* In a switch that scrolls the ink sits inside the track and is sized by segmented-slide.js */
+.seg-ink.is-inset {
+  inset: auto;
+  top: 0;
+  left: 0;
+}
+
+.seg-ink.is-placed {
+  opacity: 1;
+}
+
+.seg-ink i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--tab-current);
+}
+
+.is-ready > .seg-ink i:nth-child(1) {
+  transition: transform 0.24s cubic-bezier(0.45, 0, 0.2, 1.15), width 0.24s ease-out, height 0.24s ease-out;
+}
+
+.is-ready > .seg-ink i:nth-child(2) {
+  transition: transform 0.28s cubic-bezier(0.45, 0, 0.2, 1) 0.03s, width 0.28s ease-out 0.03s, height 0.28s ease-out 0.03s;
+}
+
+.is-ready > .seg-ink i:nth-child(3) {
+  transition: transform 0.32s cubic-bezier(0.45, 0, 0.2, 1) 0.05s, width 0.32s ease-out 0.05s, height 0.32s ease-out 0.05s;
+}
+
+.has-thumb > [aria-checked] {
+  position: relative;
+  z-index: 1;
+}
+
+.has-thumb > [aria-checked="true"] {
+  background: transparent;
+}
+
+/* ---------- Floating buttons above the tab bar ---------- */
+
+/* One look for all of them: small, a soft tint of the action's colour with a thin ring, and the colour in the icon */
+body .float-add,
+.page[data-page="story"] .story-add-button,
+.page[data-page="memories"] .photo-actions > .album-add,
+body .menu-add {
+  --action: var(--action-add);
+}
+
+.page[data-page="story"] .story-add-button,
+.page[data-page="memories"] .photo-actions > .album-add,
+body .menu-add,
+body .float-add {
+  width: var(--float-size);
+  height: var(--float-size);
+  border: 0;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--action) 16%, var(--surface));
+  color: var(--action);
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--action) 45%, transparent),
+    0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.page[data-page="story"] .story-add-button svg,
+.page[data-page="memories"] .photo-actions > .album-add svg,
+body .menu-add svg,
+body .float-add svg {
+  width: var(--float-icon);
+  height: var(--float-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A page's single add button: floating in the middle, 12px above the tab bar (the jar) */
+.float-add {
+  position: absolute;
+  z-index: 60;
+  bottom: 12px;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.1s ease-out;
+}
+
+.float-add:active {
+  transform: scale(0.92);
+}
+
+/* The badge at the top of a popup: a soft square in the colour of what the popup is about */
+.sheet-badge {
+  --tone: var(--action-edit);
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  margin: 0 auto;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tone) 16%, var(--surface));
+  color: var(--tone);
+}
+
+.sheet-badge--delete {
+  --tone: var(--action-delete);
+}
+
+.sheet-badge--add {
+  --tone: var(--action-add);
+}
+
+.sheet-badge svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+

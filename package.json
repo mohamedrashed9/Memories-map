@@ -1,0 +1,20 @@
+{
+  "name": "our-story",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-media.js && node scripts/stamp-versions.js",
+    "serve": "node scripts/serve.js",
+    "test": "node --test",
+    "test:ui": "playwright test",
+    "test:all": "node --test && playwright test",
+    "deploy": "node scripts/stamp-versions.js && node scripts/build-deploy.js",
+    "apk": "cap sync android && cd android && .\\gradlew.bat assembleDebug"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/push-notifications": "^9.0.2",
+    "@playwright/test": "^1.65.2"
+  }
+}

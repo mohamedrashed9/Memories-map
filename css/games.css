@@ -1,0 +1,331 @@
+/* css/games.css
+   Our Games: the week's score banner (cream, like the titles), a card per game, and the know-me question popups
+   (games.js, know-game.js). */
+
+.games-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px 18px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+/* ---------- The banner ---------- */
+
+.games-banner {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px 18px;
+  border-radius: 26px;
+  background: var(--bar-bg);
+  color: var(--bar-ink);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.games-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  padding: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bar-ink) 10%, transparent);
+}
+
+.games-switch-option {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pill-gap);
+  height: 32px;
+  border-radius: 999px;
+  font-size: var(--pill-font);
+  font-weight: 600;
+  color: var(--bar-ink);
+  transition: color 0.25s ease-out;
+}
+
+.games-switch-option[aria-checked="true"] {
+  color: var(--on-accent);
+}
+
+.games-switch .seg-ink i {
+  background: var(--tab-current);
+}
+
+.games-switch-option svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.games-switch-option svg .is-filled {
+  fill: currentColor;
+}
+
+.games-week {
+  font-size: var(--fs-sub);
+  color: color-mix(in srgb, var(--bar-ink) 70%, transparent);
+}
+
+.games-duel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.games-side {
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: color-mix(in srgb, var(--bar-ink) 70%, transparent);
+}
+
+.games-side.is-ahead {
+  background: var(--tab-current);
+  color: var(--on-accent);
+}
+
+/* Adam's share of the week's points, filling from the right where his name stands */
+.games-bar {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tab-current) 18%, transparent);
+  overflow: hidden;
+}
+
+.games-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--tab-current);
+  transition: width 0.6s var(--ease);
+}
+
+html[data-theme="light"] .games-side.is-ahead,
+html[data-theme="light"] .games-bar-fill,
+html[data-theme="light"] .games-switch .seg-ink i {
+  background: var(--rose);
+}
+
+/* ---------- A card per game ---------- */
+
+.games-row {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 18px 18px;
+  border-radius: 26px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.games-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.games-card-title {
+  font-size: var(--fs-box-title);
+  font-weight: 700;
+}
+
+.games-card-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  color: var(--gold);
+}
+
+.games-card-icon svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.games-card-line,
+.games-card-note {
+  font-size: var(--fs-sub);
+  color: var(--muted);
+}
+
+.know-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.know-step {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--raised);
+}
+
+.know-step.is-done {
+  background: var(--rose);
+}
+
+.games-play {
+  align-self: flex-start;
+  min-width: 84px;
+}
+
+.games-heart-middle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.games-heart-words {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.games-bricks {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--gold);
+}
+
+/* The house is smaller in the card than in the game */
+.games-heart-middle .game-house-build {
+  width: 150px;
+}
+
+.games-heart-middle .game-house-roof svg {
+  width: 160px;
+  height: 44px;
+}
+
+.games-heart-middle .game-house i {
+  height: 18px;
+}
+
+/* ---------- The question popup ---------- */
+
+.know-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  text-align: center;
+}
+
+.know-top {
+  display: flex;
+  justify-content: center;
+  min-height: 30px;
+  align-items: center;
+}
+
+.know-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.know-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--raised);
+}
+
+.know-dots i.is-done {
+  background: var(--rose);
+}
+
+.know-asks {
+  font-size: var(--fs-sub);
+  color: var(--muted);
+}
+
+.know-question {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.6;
+}
+
+.know-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  width: 100%;
+}
+
+.know-option {
+  min-height: 64px;
+  padding: 8px 6px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: var(--fs-body);
+  line-height: 1.4;
+  transition: border-color 0.2s ease-out, background 0.2s ease-out;
+}
+
+.know-option[aria-pressed="true"] {
+  border-color: var(--rose);
+  background: var(--rose-soft);
+}
+
+.know-option.is-right {
+  border-color: var(--action-add);
+  background: color-mix(in srgb, var(--action-add) 16%, var(--surface));
+}
+
+.know-option.is-wrong {
+  border-color: var(--action-delete);
+  background: color-mix(in srgb, var(--action-delete) 14%, var(--surface));
+}
+
+.know-main {
+  width: min(100%, 230px);
+}
+
+.know-verdict {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.know-verdict.is-right {
+  color: var(--action-add);
+}
+
+.know-verdict.is-wrong {
+  color: var(--action-delete);
+}
+
+.know-result-icon {
+  font-size: 3rem;
+}
+
+.know-result-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+}

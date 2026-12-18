@@ -1,0 +1,38 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isCouple() { return request.auth != null && request.auth.token.email in ['adam@example.com', 'nour@example.com']; }
+    // Adam is the admin: only he changes the story's section locks (its fields other than the days)
+    function isAdmin() { return request.auth != null && request.auth.token.email == 'adam@example.com'; }
+    function changedOnly(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // Each account's own backup; an account outside the two gets nothing, even its own
+    match /backups/{uid} { allow read, write: if isCouple() && request.auth.uid == uid; }
+
+    match /shared/memories { allow read, write: if isCouple(); }
+    match /shared/menu { allow read, write: if isCouple(); }
+    match /shared/trash { allow read, write: if isCouple(); }
+
+    // Photos the two of them add to the album: only they read and add; a photo is changed by the one who added it, and
+    // the trash fields by either of them (restore, delete for good). The picture itself never changes
+    match /shared/album/photos/{id} {
+      allow read: if isCouple();
+      allow create: if isCouple() && request.resource.data.from == request.auth.token.email;
+      allow update: if isCouple() && resource.data.from == request.auth.token.email;
+      allow update: if isCouple()
+        && changedOnly(['deleted', 'deletedAt', 'goneUs', 'image'])
+        && (!('image' in request.resource.data) || request.resource.data.image == resource.data.image);
+    }
+
+    // The story timeline: the two of them read it; the admin edits it all, Nour only its days (the locks stay the admin's)
+    match /shared/story { allow read: if isCouple(); allow write: if isAdmin() || (isCouple() && (resource == null ? request.resource.data.keys().hasOnly(['items', 'updatedAt']) : changedOnly(['items', 'updatedAt']))); }
+    match /shared/coupons { allow read, write: if isCouple(); }
+    match /shared/know { allow read, write: if isCouple(); }
+    match /shared/jar { allow read, write: if isCouple(); }
+    match /shared/game { allow read, write: if isCouple(); }
+    match /shared/chat-state { allow read, write: if isCouple(); }
+    match /shared/chat/messages/{id} { allow read: if isCouple(); allow create: if isCouple() && request.resource.data.from == request.auth.token.email && request.resource.data.text is string && request.resource.data.text.size() <= 1000; }
+    match /messages/today { allow read: if isCouple(); allow write: if isAdmin(); }
+    match /{document=**} { allow read, write: if false; }
+  }
+}

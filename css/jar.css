@@ -1,0 +1,159 @@
+/* css/jar.css
+   The love jar (jar.js): the closed jar drawn with its coloured papers in the middle of the page, the lines under it,
+   and once it opens, every paper as a card tinted in its own colour. */
+
+.page[data-page="jar"] {
+  --paper-1: #b5ccaa;
+  --paper-2: #cdb2dd;
+  --paper-3: #e0b7c4;
+  --paper-4: #e6cb8a;
+  --paper-5: #e9b896;
+  --paper-6: #b1bcdd;
+}
+
+.jar-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px calc(var(--float-size) + 24px);
+  overflow-y: auto;
+}
+
+.jar-tone-1 { --tone: var(--paper-1); }
+.jar-tone-2 { --tone: var(--paper-2); }
+.jar-tone-3 { --tone: var(--paper-3); }
+.jar-tone-4 { --tone: var(--paper-4); }
+.jar-tone-5 { --tone: var(--paper-5); }
+.jar-tone-6 { --tone: var(--paper-6); }
+
+/* ---------- Closed ---------- */
+
+.jar-closed {
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.jar-drawing {
+  width: min(56vw, 230px);
+  margin-bottom: 18px;
+}
+
+.jar-drawing svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.jar-glass {
+  fill: var(--surface);
+  stroke: color-mix(in srgb, var(--gold) 70%, var(--muted));
+  stroke-width: 2.5;
+}
+
+.jar-lid {
+  fill: var(--rose);
+  stroke: color-mix(in srgb, var(--gold) 70%, var(--muted));
+  stroke-width: 2;
+}
+
+.jar-shine {
+  stroke: color-mix(in srgb, var(--text) 26%, transparent);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.jar-paper-shape rect {
+  fill: var(--tone);
+  opacity: 0.85;
+}
+
+.jar-paper-shape path {
+  stroke: color-mix(in srgb, var(--tone) 55%, #000);
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.5;
+}
+
+.jar-mine {
+  padding: 10px 24px;
+  border-radius: 999px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 30%, transparent);
+  font-size: var(--fs-box-title);
+  font-weight: 800;
+}
+
+.jar-secret,
+.jar-today,
+.jar-opened-count {
+  font-size: var(--fs-sub);
+  color: var(--muted);
+}
+
+.jar-today {
+  color: var(--rose);
+}
+
+.jar-today[hidden] {
+  display: none;
+}
+
+/* ---------- Open ---------- */
+
+.jar-opened {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+}
+
+.jar-opened-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.jar-papers {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+  text-align: start;
+}
+
+.jar-paper {
+  padding: 14px 18px 16px;
+  border-radius: 24px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--tone) 12%, var(--surface)), var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 45%, transparent);
+}
+
+.jar-paper-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--fs-sub);
+}
+
+.jar-paper-by {
+  color: var(--tone);
+  font-weight: 700;
+}
+
+html[data-theme="light"] .jar-paper-by {
+  color: color-mix(in srgb, var(--tone) 50%, #000);
+}
+
+.jar-paper-date {
+  color: var(--muted);
+}
+
+.jar-paper-text {
+  margin-top: 6px;
+  font-size: var(--fs-body);
+  line-height: 1.7;
+}

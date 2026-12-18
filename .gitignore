@@ -1,0 +1,10 @@
+node_modules/
+.claude/settings.local.json
+picker/
+test-results/
+playwright-report/
+deploy/
+Claude outputs/
+push-private-key.txt
+*.apk
+/showcase/

@@ -1,0 +1,154 @@
+/* css/page-title.css
+   The title card at the top of every page, and the small dots on the letters button and the game. */
+
+/* Every page title sits on a card coloured like the tab bar (ivory in the dark look, dark in the light one) */
+.page-head {
+  background: var(--bar-bg);
+  color: var(--bar-ink);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  container-type: inline-size;
+  flex: none;
+  text-align: center;
+  align-self: center;
+  /* Narrow enough to stay clear of the round buttons in the two top corners */
+  width: min(270px, calc(100% - 128px));
+  margin-top: 16px;
+  padding: 16px 12px 14px;
+  border-radius: 28px;
+}
+
+.page-head .page-ornament {
+  margin-bottom: 10px;
+  fill: var(--tab-current);
+}
+
+.page-head .page-eyebrow {
+  color: color-mix(in srgb, var(--bar-ink) 75%, transparent);
+  font-size: 0.68rem;
+}
+
+.page-head .page-eyebrow::before,
+.page-head .page-eyebrow::after {
+  width: 14px;
+  background: linear-gradient(90deg, transparent, var(--bar-ink));
+}
+
+.page-head h2 {
+  margin-top: 8px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1.1;
+  direction: ltr;
+  /* Sized to the card, so the longest title ("Through My Eyes") still fits inside it */
+  font-size: min(2.4rem, 12.5cqi);
+  white-space: nowrap;
+  color: var(--tab-current);
+}
+
+.page-head p {
+  margin-top: 8px;
+  min-height: 1.5em;
+  font-size: 0.88rem;
+  white-space: pre-line;
+  color: color-mix(in srgb, var(--bar-ink) 70%, transparent);
+}
+
+html[data-theme="light"] .page-head .page-ornament {
+  fill: var(--gold);
+}
+
+html[data-theme="light"] .page-head h2 {
+  color: var(--gold-shine);
+}
+
+html[data-theme="light"] .page-head {
+  box-shadow: 0 12px 30px rgba(60, 30, 40, 0.25);
+}
+
+/* Every page but home has only its name on the card, which wraps it closely, so the page below gets the room */
+.page-head:not(.map-head) {
+  container-type: normal;
+  /* Every card as wide as the widest title ("Through My Eyes"), and a little more room before what comes under it */
+  width: min(252px, calc(100% - 128px));
+  margin-bottom: 12px;
+  /* More room above than below: the script font sits its capitals high in the line (the room below is for its long
+     tails), so even padding left the name looking pushed up */
+  padding: 14px 14px 7px;
+  border-radius: 22px;
+}
+
+.page-head:not(.map-head) h2 {
+  margin-top: 0;
+  font-size: clamp(1.5rem, 7.4vw, 1.95rem);
+}
+
+.page[data-page="story"],
+.page[data-page="scratch"],
+.page[data-page="letters"],
+.page[data-page="memories"] {
+  position: relative;
+}
+
+/* A rose dot on the letters button while today's letter is still waiting to be opened (open-when.js) */
+.corner-dot {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rose);
+  box-shadow: 0 0 0 2px var(--ink);
+  transform: scale(0);
+  transition: transform 0.25s var(--ease);
+}
+
+.corner-button.has-new .corner-dot {
+  transform: scale(1);
+}
+
+/* A note about the finished week is waiting inside the game */
+.game-button.has-notice::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e0506a;
+  border: 2px solid var(--surface);
+}
+
+/* The signature under "Moments" (plan-map.js) */
+.map-head #plan-summary {
+  direction: ltr;
+  font: 400 1.3rem/1.2 "Great Vibes", cursive;
+  margin-top: 4px;
+}
+
+/* What is waiting (or today's date) on a ribbon across the card's left corner (ribbon.js) */
+.map-head .title-ribbon {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.title-ribbon button {
+  position: absolute;
+  padding: 0;
+  pointer-events: auto;
+  left: -34px;
+  top: 19px;
+  width: 132px;
+  direction: rtl;
+  rotate: -40deg;
+  text-align: center;
+  background: #6b1d2e;
+  color: #f6ede4;
+  font: 700 11px/22px "Cairo", sans-serif;
+  border-block: 1px solid #c9a25e;
+  box-shadow: 0 2px 6px #0004;
+}

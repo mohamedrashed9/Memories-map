@@ -1,0 +1,613 @@
+/* Through My Eyes: the "تصفّح / الألبوم" switch, the grid of every photo, the add (+) button and sheet, the chip on an added
+   print, and the viewer's info line and delete button. */
+
+/* ---------- Switch under the title ---------- */
+
+.album-tabs {
+  display: flex;
+  gap: 4px;
+  width: min(260px, calc(100% - 48px));
+  margin: 0 auto 10px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--raised);
+}
+
+.album-tab {
+  flex: 1;
+  min-height: 34px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.album-tab[aria-checked="true"] {
+  background: var(--tab-current);
+  color: var(--on-accent);
+}
+
+/* ---------- The grid ---------- */
+
+.album-view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
+  /* The photos run down to the tab bar with the buttons floating over them; at the end there is room to scroll the
+     last row up above the buttons */
+  padding: 2px 16px 66px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.album-view[hidden] {
+  display: none;
+}
+
+.album-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.album-tile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--raised);
+}
+
+.album-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Choosing several (album-pick.js), laid out as the phone's gallery: every square has a box in its bottom right corner
+   and an open-full button in its top left one. No frame around anything */
+.album-check,
+.album-expand {
+  position: absolute;
+  display: none;
+  place-items: center;
+}
+
+.page.is-picking .album-check,
+.chat-album-picker .album-check,
+.page.is-picking .album-expand {
+  display: grid;
+}
+
+.album-check {
+  right: 7px;
+  bottom: 7px;
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 7px;
+  background: rgba(20, 12, 15, 0.3);
+}
+
+.album-tile.is-picked .album-check {
+  border-color: #fff;
+  background: var(--tab-current);
+  color: var(--on-accent);
+}
+
+.album-tile.is-picked .album-check::after {
+  content: "✓";
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.album-expand {
+  top: 5px;
+  left: 5px;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(20, 12, 15, 0.45);
+  color: #fff;
+}
+
+.album-expand svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The top line takes the title's place: Cancel on the left, how many, "choose all" on the right */
+.pick-head {
+  position: absolute;
+  top: calc(var(--safe-top) + 26px);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  direction: ltr;
+}
+
+.page.is-picking .pick-head {
+  display: flex;
+}
+
+.page.is-picking .page-head,
+.page.is-picking .album-tabs,
+.page.is-picking .letters-button,
+body.is-picking-photos .tab-bar,
+body.is-picking-photos .theme-toggle {
+  visibility: hidden;
+}
+
+.pick-word {
+  min-height: 40px;
+  color: var(--cta);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.pick-count {
+  direction: rtl;
+  font-size: 1.05rem;
+}
+
+/* The actions, where the tab bar was, over the photos that fade out under them */
+.pick-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 55;
+  display: none;
+  gap: 12px;
+  align-items: center;
+  height: calc(var(--tab-bar-height) + var(--safe-bottom));
+  padding: 0 18px var(--safe-bottom);
+  background: linear-gradient(to top, var(--ink) 45%, transparent);
+}
+
+body.is-picking-photos .pick-bar {
+  display: flex;
+}
+
+/* Two pills of one size side by side: send (wine) on the right, delete (red) on the left */
+.pick-action {
+  flex: 1 1 0;
+}
+
+.pick-action[hidden] {
+  display: none;
+}
+
+.pick-action:disabled {
+  opacity: 0.4;
+}
+
+.pick-action.is-send {
+  background: var(--tab-current);
+  color: var(--on-accent);
+}
+
+/* In the album the pile's area is gone, so the grid takes all the room under the switch, down to the tab bar */
+.page[data-page="memories"] .page-body[hidden] {
+  display: none;
+}
+
+.page[data-page="memories"] .album-view:not([hidden]) {
+  flex: 1;
+}
+
+/* ---------- The round buttons above the tab bar ---------- */
+
+/* They are placed inside the page (whose bottom edge is the tab bar's top), not against the screen, so they come in with the
+   page and never sit anywhere else while the page slides in */
+
+/* The shared floating add button (base.css): a tinted face with a ring in the button's own colour */
+.album-add {
+  position: absolute;
+  z-index: 60;
+  bottom: 12px;
+  display: grid;
+  place-items: center;
+  width: var(--float-size);
+  height: var(--float-size);
+  margin: 0;
+  border-radius: 50%;
+  transition: transform 0.1s ease-out;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.album-add:active {
+  transform: scale(0.92);
+}
+
+.album-add svg {
+  width: var(--float-icon);
+  height: var(--float-icon);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.album-add[hidden],
+.page[data-page="memories"] .photo-share[hidden] {
+  display: none;
+}
+
+/* One row in the middle: the send under the pile; in the album, add on the right and the trash beside it */
+.photo-actions {
+  position: absolute;
+  z-index: 60;
+  bottom: 12px;
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 10px;
+}
+
+.page[data-page="memories"] .photo-actions > button {
+  position: relative;
+  top: auto;
+  bottom: auto;
+  left: auto;
+  inset-inline: auto;
+  translate: none;
+  flex: none;
+  width: var(--float-size);
+  height: var(--float-size);
+}
+
+.page[data-page="memories"] .photo-actions > button[hidden] {
+  display: none;
+}
+
+/* In the album the trash takes the letters button's corner; on the pile it is not there */
+.page[data-page="memories"].is-album .letters-button,
+.page[data-page="memories"]:not(.is-album) .photo-trash,
+.page[data-page="memories"].is-picking .photo-trash {
+  display: none;
+}
+
+.photo-trash .trash-count:empty {
+  display: none;
+}
+
+.photo-trash svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The pile's one button: the send, in the wine of the picked tab */
+.page[data-page="memories"] .photo-actions > .photo-share {
+  display: flex;
+  align-items: center;
+  gap: var(--pill-gap);
+  width: auto;
+  height: var(--pill-height);
+  padding: 0 var(--pill-pad);
+  border-radius: 999px;
+  background: var(--tab-current);
+  color: var(--on-accent);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  white-space: nowrap;
+  font-size: var(--pill-font);
+  font-weight: 600;
+}
+
+.page[data-page="memories"] .photo-actions > .photo-share[hidden] {
+  display: none;
+}
+
+.page[data-page="memories"] .photo-actions > .photo-share svg {
+  width: var(--pill-icon);
+  height: var(--pill-icon);
+}
+
+/* Sits just above the send button without taking any room from the pile */
+
+/* While choosing, the floating buttons give way to the bar at the bottom */
+.page.is-picking .photo-actions {
+  display: none;
+}
+
+.page[data-page="memories"] .photo-actions > button:disabled {
+  opacity: 0.5;
+}
+
+body:not([data-page="memories"]) .photo-actions {
+  display: none;
+}
+
+/* ---------- Chip on an added print ---------- */
+
+.print-chip {
+  position: absolute;
+  inset-inline: 10px;
+  bottom: 10px;
+  width: fit-content;
+  max-width: calc(100% - 20px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(20, 12, 15, 0.55);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+/* ---------- Viewer: info line and delete ---------- */
+
+/* Who added it and when: two lines in their own glass card under the photo, so they read on any picture */
+.lightbox-info {
+  position: fixed;
+  z-index: 3;
+  left: 50%;
+  translate: -50% 0;
+  bottom: calc(var(--above-bar) + 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  margin: 0;
+  padding: 8px 22px;
+  border-radius: 20px;
+  background: rgba(20, 12, 15, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 232, 220, 0.14);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  text-align: center;
+  line-height: 1.55;
+  color: #fff;
+}
+
+/* With the card showing, the photo ends above it */
+.lightbox.has-info {
+  padding-bottom: calc(var(--tab-bar-height) + var(--safe-bottom) + 136px);
+}
+
+.lightbox.has-info .lightbox-image {
+  max-height: calc(100dvh - var(--tab-bar-height) - 236px - var(--safe-top) - var(--safe-bottom));
+}
+
+.lightbox-info[hidden] {
+  display: none;
+}
+
+.lightbox-info-name {
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.lightbox-info-meta {
+  font-size: 0.82rem;
+  opacity: 0.85;
+}
+
+/* The two pills under the photo, side by side in the middle: delete on the right, send (wine) on the left */
+.lightbox-actions {
+  position: fixed;
+  z-index: 3;
+  bottom: var(--above-bar);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  gap: 12px;
+  direction: rtl;
+}
+
+.lightbox-actions .pill-button {
+  white-space: nowrap;
+}
+
+.lightbox-actions .pill-button[hidden] {
+  display: none;
+}
+
+.lightbox-actions .lightbox-share {
+  background: var(--tab-current);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+/* ---------- Add sheet ---------- */
+
+.album-add-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* The picked photos, big enough to see: one alone in the middle, more of them in a row that scrolls */
+.add-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Under the X of the sheet */
+  margin-top: 26px;
+}
+
+.add-thumb {
+  flex: none;
+  width: 96px;
+  height: 96px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--raised);
+}
+
+.add-thumbs.is-single {
+  justify-content: center;
+}
+
+.add-thumbs.is-single .add-thumb {
+  width: 150px;
+  height: 190px;
+}
+
+.add-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.07);
+}
+
+.add-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+/* A slim line: its words and a small switch */
+.add-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.add-switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  margin: 0;
+  border-radius: 999px;
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line, rgba(255, 255, 255, 0.18));
+  transition: background 0.15s;
+}
+
+.add-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  inset-inline-start: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: inset-inline-start 0.15s, background 0.15s;
+}
+
+.add-switch:checked {
+  background: color-mix(in srgb, var(--menu-green, var(--leaf-green)) 35%, var(--raised));
+}
+
+.add-switch:checked::after {
+  inset-inline-start: 19px;
+  background: var(--menu-green, var(--leaf-green));
+}
+
+/* Add and cancel side by side */
+.add-actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.add-actions .pill-button {
+  flex: 1 1 0;
+  white-space: nowrap;
+  padding-inline: 10px;
+}
+
+.page[data-page="memories"] .page-body {
+  padding-bottom: 64px;
+}
+
+.lightbox .share-sent {
+  bottom: calc(var(--above-bar) + 56px);
+}
+
+.add-toggle[hidden] {
+  display: none;
+}
+
+/* The chat's photo button asks where the photo comes from: two even rows, with room around the camera and the words */
+.attach-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 18px;
+}
+
+.sheet-confirm:has(> .attach-choices) {
+  gap: 14px;
+  padding-top: 8px;
+}
+
+
+/* The chat's album picker: a full screen over the chat, like the phone's gallery (chat-album-picker.js) */
+.chat-album-picker {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 480px);
+  margin-inline: auto;
+  padding-top: var(--safe-top);
+  background: var(--ink);
+  animation: pageInFromLeft 0.32s var(--ease) backwards;
+}
+
+.chat-album-picker.is-leaving {
+  opacity: 0;
+  transform: translateX(44px);
+  transition: opacity 0.25s ease, transform 0.25s var(--ease);
+}
+
+.chat-album-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 20px 12px;
+}
+
+/* The rows keep their square size; the grid scrolls inside the room left between the top line and the send pill */
+.chat-album-grid {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  align-content: start;
+  grid-auto-rows: max-content;
+  padding: 0 12px 12px;
+}
+
+.chat-album-foot {
+  display: flex;
+  justify-content: center;
+  padding: 12px 18px calc(18px + var(--safe-bottom));
+}
+
+.chat-album-send:disabled {
+  opacity: 0.5;
+}

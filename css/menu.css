@@ -1,0 +1,603 @@
+/* Our Menu: a sub-page of home (dishes they eat or wish to try), its list, filters, add button and sheets. */
+
+.page[data-page="menu"] {
+  position: relative;
+}
+
+/* The menu page scrolls inside itself, under the header */
+.page[data-page="menu"] .menu-scroll {
+  flex: 1;
+  min-height: 0;
+}
+
+:root {
+  --menu-green: var(--leaf-green);
+  --menu-purple: #b9a3e3;
+}
+
+html[data-theme="light"] {
+  --menu-green: #4f8a62;
+  --menu-purple: #7c5fc0;
+}
+
+/* The one place a green action shows: add (a dish), same quiet tint and ring as the other pill buttons */
+.pill-button.is-green {
+  --action: var(--menu-green);
+}
+
+/* ---------- The page ---------- */
+
+.menu-scroll {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 18px;
+  overflow: hidden;
+}
+
+/* The sections stay at the top; the dishes scroll under them, down to the tab bar, and the + floats over them. The
+   suggestion lies over the top of that room, and the list starts under it until it slides away (menu.js). Both only
+   move with transforms, so the slide stays smooth however long the list is */
+.menu-top {
+  flex: none;
+}
+
+.menu-body {
+  --picker-room: 56px;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.menu-results {
+  position: absolute;
+  inset: var(--picker-room) 0 0;
+  overflow-y: auto;
+  overflow-anchor: none;
+  padding-bottom: 66px;
+}
+
+.menu-body.is-tall .menu-results {
+  top: 0;
+}
+
+.menu-picker-fold {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
+.menu-picker-fold.is-away {
+  transform: translateY(calc(-1 * var(--picker-room)));
+  opacity: 0;
+}
+
+/* The same size as the sections' bar above it: the words on the right, the sweet and "اختارلنا" on the left */
+.menu-picker {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  height: 46px;
+  padding-inline: 16px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--rose) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--rose) 28%, var(--line));
+}
+
+.menu-picker-hint {
+  min-width: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.menu-picker-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Only the sweet's icon in a ring as tall as the button beside it */
+.menu-sweet {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--muted) 40%, transparent);
+  transition: color 0.25s ease-out, background 0.25s ease-out, box-shadow 0.25s ease-out, scale 0.15s ease-out;
+}
+
+/* A tap just around it counts too */
+.menu-sweet::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+
+.menu-sweet:active {
+  scale: 0.9;
+}
+
+.menu-picker .menu-sweet svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-sweet[aria-checked="true"] {
+  color: var(--menu-purple);
+  background: color-mix(in srgb, var(--menu-purple) 24%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--menu-purple), 0 0 12px color-mix(in srgb, var(--menu-purple) 55%, transparent);
+}
+
+.menu-picker .pill-button {
+  flex: none;
+}
+
+.menu-sweet svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Filters ---------- */
+
+/* ---------- The dishes ---------- */
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-dish {
+  display: grid;
+  /* The "نفسنا نجربها" chip is only as wide as its words, so it stands at the same place in every row and the name
+     gets all the rest */
+  grid-template-columns: 44px minmax(0, 1fr) auto 36px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-align: start;
+}
+
+.menu-dish-icon {
+  /* The main dish is always red */
+  --dish-color: var(--rose);
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--dish-color) 16%, transparent);
+  color: var(--dish-color);
+}
+
+.menu-dish[data-dish="veg"] .menu-dish-icon {
+  --dish-color: var(--menu-green);
+}
+
+.menu-dish[data-dish="protein"] .menu-dish-icon {
+  --dish-color: var(--gold);
+}
+
+.menu-dish[data-dish="sweet"] .menu-dish-icon {
+  --dish-color: var(--menu-purple);
+}
+
+.menu-dish-icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-dish-text {
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.menu-dish-name {
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  font-weight: 700;
+  /* The whole name shows: one too long for its line goes on to the next */
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* The heart is the last thing in the row, so on the far left; its box is bigger than the icon to be easy to tap */
+.menu-dish-fav {
+  position: relative;
+  grid-column: 4;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--rose);
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--rose) 55%, transparent);
+}
+
+/* A tap close to the heart counts too, without reaching as far as the "wish" word */
+.menu-dish-fav::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  border-radius: 50%;
+}
+
+.menu-dish-fav.is-on {
+  background: color-mix(in srgb, var(--rose) 14%, transparent);
+  box-shadow: inset 0 0 0 1.5px var(--rose);
+}
+
+.menu-dish-fav svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.menu-dish-fav.is-on svg {
+  fill: currentColor;
+}
+
+.menu-taste-count {
+  font-size: 0.85rem;
+  font-weight: 800;
+  opacity: 0.85;
+}
+
+.menu-dish-wish.is-tried {
+  border-color: color-mix(in srgb, var(--menu-green) 60%, transparent);
+  color: var(--menu-green);
+}
+
+.menu-dish-wish {
+  grid-column: 3;
+  /* Clear of the heart's wider tap area */
+  margin-inline-end: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  color: color-mix(in srgb, var(--gold) 65%, var(--text));
+  font-size: 0.56rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.menu-empty {
+  margin: 24px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.menu-empty[hidden] {
+  display: none;
+}
+
+/* ---------- The add button, floating above the tab bar like the photo share button ---------- */
+
+.menu-add {
+  position: absolute;
+  z-index: 60;
+  bottom: 12px;
+  left: 50%;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  transition: transform 0.1s ease-out;
+}
+
+.menu-add:active {
+  transform: scale(0.92);
+}
+
+.menu-add svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* The add button belongs to the menu page only */
+body:not([data-page="menu"]) .menu-add {
+  display: none;
+}
+
+/* ---------- Sheets ---------- */
+
+.menu-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.menu-field {
+  width: 100%;
+  height: 42px;
+  margin-top: 6px;
+}
+
+.menu-segment {
+  display: flex;
+  gap: 4px;
+  margin-top: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--raised);
+}
+
+.menu-segment-option {
+  flex: 1 1 auto;
+  min-height: 32px;
+  padding: 0 6px;
+  white-space: nowrap;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.menu-segment-option[aria-checked="true"] {
+  background: var(--tab-current);
+  color: var(--on-accent);
+}
+
+.menu-pick {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+}
+
+/* Level with the X of the popup */
+.menu-pick-lead {
+  margin: -8px 0 0;
+  color: var(--muted);
+}
+
+/* The plate: the dishes side by side, each only its name, in its category's colour */
+.menu-plate {
+  display: flex;
+  align-items: stretch;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-plate-line {
+  /* The main dish is always red */
+  --dish-color: var(--rose);
+  display: grid;
+  flex: 1 1 0;
+  place-items: center;
+  min-width: 0;
+  /* The boxes grow together for a long name, so none is ever cut */
+  min-height: 50px;
+  overflow: hidden;
+  padding: 4px 6px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--dish-color) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dish-color) 40%, transparent);
+}
+
+.menu-plate-line[data-dish="veg"] { --dish-color: var(--menu-green); }
+.menu-plate-line[data-dish="protein"] { --dish-color: var(--gold); }
+.menu-plate-line[data-dish="sweet"] { --dish-color: var(--menu-purple); }
+
+.menu-plate-line[role="button"] {
+  cursor: pointer;
+}
+
+.menu-pick-hint {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.menu-plate-name {
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--text);
+  /* A word is never broken: menu-draw.js writes a long one smaller */
+  overflow-wrap: normal;
+}
+
+/* The draw: the names roll down inside their boxes, and each box bumps as it stops */
+.menu-plate-line.is-spinning .menu-plate-name {
+  animation: menu-roll 0.085s linear infinite;
+}
+
+.menu-plate-line.is-landed {
+  animation: menu-land 0.35s ease-out;
+}
+
+@keyframes menu-roll {
+  from { translate: 0 -55%; opacity: 0.4; }
+  to { translate: 0 55%; opacity: 0.4; }
+}
+
+@keyframes menu-land {
+  40% { scale: 1.08; box-shadow: inset 0 0 0 2px var(--dish-color); }
+}
+
+/* Its two buttons side by side */
+.menu-pick .sheet-actions {
+  flex-direction: row;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.menu-pick .sheet-actions .pill-button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding-inline: 8px;
+}
+
+.menu-pick .sheet-actions .pill-button:disabled {
+  opacity: 0.5;
+}
+
+/* ---------- The sections, above the picker ---------- */
+
+.menu-taste {
+  position: relative;
+  flex: none;
+  padding: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--raised);
+  border: 1px solid color-mix(in srgb, var(--gold-dark) 55%, transparent);
+}
+
+/* The options scroll sideways inside the box; the track reaches 14px past it on every side (clipped) so the ink has room */
+.menu-taste-track {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  margin: -14px;
+  padding: 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  /* A finger drags the sections right and left */
+  touch-action: pan-x;
+  /* An end with more beyond it melts away (scroll-fade.js sets the two lengths) */
+  -webkit-mask: linear-gradient(to right, transparent 14px, #000 calc(14px + var(--fade-left, 0px)), #000 calc(100% - 14px - var(--fade-right, 0px)), transparent calc(100% - 14px));
+  mask: linear-gradient(to right, transparent 14px, #000 calc(14px + var(--fade-left, 0px)), #000 calc(100% - 14px - var(--fade-right, 0px)), transparent calc(100% - 14px));
+}
+
+.menu-taste-track::-webkit-scrollbar {
+  display: none;
+}
+
+.menu-taste-option {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.menu-taste-option[aria-checked="true"] {
+  background: var(--tab-current);
+  color: var(--on-accent);
+}
+
+/* The actions of a dish: round icons in one row, each in its own colour (green ate it, gold edit, red delete) */
+.menu-acts {
+  flex-direction: row;
+  justify-content: center;
+  gap: 14px;
+}
+
+.menu-act {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  --act: var(--rose);
+  background: color-mix(in srgb, var(--act) 16%, var(--surface));
+  color: var(--act);
+  box-shadow: inset 0 0 0 1.5px var(--act);
+  transition: transform 0.1s ease-out;
+}
+
+.menu-act:active {
+  transform: scale(0.92);
+}
+
+.menu-act svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.menu-act.is-green {
+  --act: var(--menu-green);
+}
+
+.menu-act.is-edit {
+  --act: var(--gold);
+}
+
+.menu-act.is-delete {
+  --act: var(--action-delete);
+}
+
+.menu-dish > .menu-dish-wish {
+  grid-column: 3;
+  justify-self: center;
+}
+
+/* Lifted by a long press to be moved (drag-sort.js): it floats over the others, which slide to make room */
+.menu-list.is-sorting .menu-dish {
+  transition: transform 0.18s ease-out, box-shadow 0.18s ease-out;
+}
+
+.menu-list.is-sorting .menu-dish.is-lifted {
+  position: relative;
+  z-index: 2;
+  transition: box-shadow 0.18s ease-out;
+  border-color: color-mix(in srgb, var(--rose) 60%, transparent);
+  background: var(--raised);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+}

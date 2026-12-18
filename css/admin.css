@@ -1,0 +1,170 @@
+/* css/admin.css
+   The round button over the map (back to this month), the admin's (Adam's) locks popup with its link to Firebase's usage, and the
+   story editing fields. */
+
+/* Back to this month, just above the tab bar, in the middle, on the home page only */
+.admin-tools {
+  position: fixed;
+  bottom: var(--above-bar);
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  translate: -50% 0;
+}
+
+/* Not before the tab bar itself shows (the intro), only on the home page, and not over the heart game */
+body:has(.tab-bar[hidden]) .admin-tools,
+body:not(:has(.page[data-page="home"].is-active)) .admin-tools,
+body.game-open .admin-tools {
+  display: none;
+}
+
+.admin-tool {
+  --tool: var(--rose);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tool) 20%, var(--surface));
+  color: var(--tool);
+  box-shadow:
+    inset 0 0 0 1.5px var(--tool),
+    0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: transform 0.15s var(--ease);
+}
+
+/* Gold: a way back */
+.admin-tool.today-button {
+  --tool: var(--gold);
+}
+
+html[data-theme="light"] .admin-tool.today-button {
+  --tool: var(--gold-dark);
+}
+
+.admin-tool:active {
+  transform: scale(0.92);
+}
+
+.admin-tool[hidden] {
+  display: none;
+}
+
+.admin-tool > svg,
+.lock-icon > svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The locks popup (gift-switch.js): one row per section, its words on the right and its icon on the left */
+.locks-box {
+  gap: 6px;
+}
+
+.lock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.admin-switch {
+  --tool: var(--action-add);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 14px 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--raised);
+  color: var(--text);
+  text-align: start;
+  transition: transform 0.15s var(--ease);
+}
+
+.admin-switch:active {
+  transform: scale(0.97);
+}
+
+.admin-switch .lock-icon > svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Closed: red, with a small padlock on the icon's corner */
+.admin-switch:not(.is-open) {
+  --tool: var(--action-delete);
+}
+
+.lock-words {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.4;
+}
+
+.lock-words b {
+  font-size: 0.85rem;
+}
+
+.lock-state {
+  font-size: 0.7rem;
+  color: var(--tool);
+}
+
+.lock-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tool) 16%, transparent);
+  color: var(--tool);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tool) 55%, transparent);
+}
+
+.admin-switch:not(.is-open) .lock-icon::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--action-delete) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+
+.story-title-field,
+.story-line-field {
+  height: 46px;
+}
+
+/* Firebase's usage under the switches: a title, a line and the wine pill that opens its page */
+.usage-title {
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
+
+.usage-note {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.locks-box .usage-link {
+  margin-top: 10px;
+  background: var(--tab-current);
+  color: var(--on-accent);
+  text-decoration: none;
+  box-shadow: none;
+  border: none;
+}

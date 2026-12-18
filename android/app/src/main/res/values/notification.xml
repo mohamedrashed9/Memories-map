@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The tint of the heart in a chat notification: the rose of the app (the rose token in css/base.css) -->
+    <color name="notification_heart">#E0506A</color>
+</resources>

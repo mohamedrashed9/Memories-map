@@ -1,0 +1,93 @@
+/* css/need-me.css
+   The "I need you now" button that the tab bar turns into on the letters page, and its ink. */
+
+/* The "I need you now" button lives inside the tab bar, hidden until the bar turns into it (see syncTabBarMode in tabs.js) */
+.need-me-button {
+  display: none;
+}
+
+/* The bar keeps its tabs underneath while the ink grows over them; once it covers them they hide (is-cta-solid) */
+.tab-bar.is-cta-solid .tab {
+  visibility: hidden;
+}
+
+/* The bar takes the button's colour too, so pressing (which shrinks the button a little) never shows the ivory behind it */
+.tab-bar.is-cta-solid {
+  background: var(--tab-current);
+}
+
+.tab-bar.is-cta .need-me-button {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 24px;
+  overflow: hidden;
+  direction: ltr;
+  border-radius: 999px;
+  background: transparent;
+  color: transparent;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.15s var(--ease),
+    color 0.15s ease;
+}
+
+/* The ink is flat, so once it covers the bar the button itself takes the same colour and the ink can go */
+.tab-bar.is-cta-solid .need-me-button {
+  background: var(--tab-current);
+}
+
+.tab-bar.is-cta-in .need-me-button {
+  color: var(--on-accent);
+  transition:
+    transform 0.15s var(--ease),
+    color 0.35s ease 0.45s;
+}
+
+/* Pressed exactly like the other pill buttons (.pill-button:active): it sinks a little for the moment of the tap */
+.tab-bar.is-cta .need-me-button:active {
+  transform: scale(0.96);
+}
+
+/* Ink drops (their layer shares the rule of .tab-lock-goo) */
+.need-me-goo span {
+  position: absolute;
+  right: calc(20px + 33px - 35px);
+  top: 50%;
+  width: 70px;
+  height: 70px;
+  margin-top: -35px;
+  border-radius: 50%;
+  background: var(--tab-current);
+  transform: translate(calc(var(--x) * -1), var(--y)) scale(0);
+  /* Closing plays the opening backwards: the drops that grew last shrink first */
+  transition: transform 0.5s ease-in calc(0.3s - var(--d));
+}
+
+.tab-bar.is-cta-in .need-me-goo span {
+  transform: translate(calc(var(--x) * -1), var(--y)) scale(1.5);
+  transition: transform 0.5s ease-out var(--d);
+}
+
+.need-me-label,
+.need-me-button::before {
+  position: relative;
+  z-index: 1;
+}
+
+.need-me-button::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 6a10 10 0 1 0 0 20 10 10 0 1 0 0-20Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 6a10 10 0 1 0 0 20 10 10 0 1 0 0-20Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}

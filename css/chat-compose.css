@@ -1,0 +1,248 @@
+/* css/chat-compose.css
+   The chat box to write: the pill with the field, the photo button and the send button. */
+
+/* One pill holds the field and the send button, like the box in WhatsApp. It has the tab bar's own size and look (the
+   bar's colours, its 7px padding around 52px buttons, its shadow, its width and its place above the bottom edge), so on
+   the chat page the box to write sits exactly where the bar was */
+.chat-compose {
+  position: relative;
+  display: flex;
+  /* The send button inside the pill on the right, then the field, then the photo button on the left */
+  flex-direction: row-reverse;
+  align-items: flex-end;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 7px;
+  border-radius: 33px;
+  background: var(--bar-bg);
+  color: var(--bar-ink);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="light"] .chat-compose {
+  box-shadow: 0 12px 30px rgba(60, 30, 40, 0.28);
+}
+
+.chat-field {
+  flex: 1;
+  min-width: 0;
+  height: 52px;
+  max-height: 120px;
+  padding: 14px 12px;
+  color: var(--bar-ink);
+  border-color: transparent;
+  background: transparent;
+  /* The caret blinks in the theme's rose; the field starts on the left and turns right when the words are Arabic (dir=auto) */
+  caret-color: var(--rose);
+  text-align: start;
+}
+
+.chat-field::placeholder {
+  color: color-mix(in srgb, var(--bar-ink) 55%, transparent);
+}
+
+/* No ring around the box while writing: the blinking caret is the focus mark, like WhatsApp */
+.chat-field:focus-visible {
+  outline: none;
+}
+
+.chat-send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  /* A ring only, like the photo button: no filled background */
+  background: transparent;
+  border: 1px solid color-mix(in srgb, var(--bar-ink) 30%, transparent);
+  color: var(--bar-ink);
+  /* The page is right to left, so the gap to the field is on the send button's left side */
+  margin-left: -6px;
+  transition: width 0.2s var(--ease), margin 0.2s var(--ease), opacity 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+/* The photo button inside the box: the ring and picture icon of the photos page */
+.chat-attach {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid color-mix(in srgb, var(--bar-ink) 30%, transparent);
+  border-radius: 50%;
+  color: var(--bar-ink);
+}
+
+.chat-attach:active {
+  transform: scale(0.92);
+}
+
+.chat-attach svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Hidden while the field is empty (the record button stands there); pops in once there is text to send */
+.chat-compose:not(.has-text) .chat-send {
+  display: none;
+}
+
+@keyframes sendIn {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* The solid paper plane of WhatsApp, pointing right */
+.chat-send svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+/* ---------- Record, the red send, the answer's quote and the recording line ---------- */
+
+/* Typing turns the record button into the send button, red so it is plain that it sends */
+.chat-compose.has-text .chat-send {
+  margin-left: 0;
+  background: var(--rose);
+  border-color: var(--rose);
+  color: var(--on-accent);
+  animation: sendIn 0.2s var(--ease);
+}
+
+/* The record button: the same ring as the photo button, where send is; gone while there is text to send */
+.chat-record {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--bar-ink) 30%, transparent);
+  color: var(--bar-ink);
+}
+
+.chat-compose.has-text .chat-record {
+  display: none;
+}
+
+.chat-record svg,
+.chat-recording svg,
+.chat-reply-close svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chat-record:active {
+  transform: scale(0.92);
+}
+
+/* While recording, the line covers the whole box: send on the right, the red dot and the time, the X on the left */
+.chat-recording {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px;
+  border-radius: inherit;
+  background: var(--bar-bg);
+}
+
+.chat-recording[hidden] {
+  display: none;
+}
+
+.chat-recording-send {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: var(--on-accent);
+}
+
+.chat-recording-send svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.chat-recording-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rose);
+  animation: recordingDot 1s ease-in-out infinite;
+}
+
+@keyframes recordingDot {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.chat-recording-time {
+  flex: 1;
+  color: var(--bar-ink);
+  font-weight: 600;
+  direction: ltr;
+  text-align: right;
+}
+
+.chat-recording-cancel {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--action-delete);
+}
+
+/* The message being answered, above the box: its words, and an X to drop the answer */
+.chat-reply-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 8px -2px;
+  padding: 8px 14px;
+  border-radius: 18px 18px 6px 6px;
+  border-inline-start: 3px solid var(--rose);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: var(--fs-sub);
+}
+
+.chat-reply-bar[hidden] {
+  display: none;
+}
+
+.chat-reply-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chat-reply-close {
+  flex: none;
+  color: var(--muted);
+}
+
+.chat-reply-close svg {
+  width: 16px;
+  height: 16px;
+}

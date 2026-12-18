@@ -1,0 +1,229 @@
+/* css/corner-buttons.css
+   The round buttons in the top corners (the game button, the wallet button) and the theme button with its circle reveal. */
+
+/* Round buttons in the top corner opposite the theme button: the game button (with how many bricks are built under it)
+   and the buttons in the back arrow's corner of the tab pages: Our Year, the letters and the jar */
+.game-button,
+.corner-button {
+  position: absolute;
+  top: calc(var(--safe-top) + 24px);
+  inset-inline-start: 20px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--champagne) 45%, transparent);
+  color: var(--champagne);
+}
+
+.game-button svg,
+.corner-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* The heart game button sits under the menu button (which takes the game button's old place): 36px of button and a 10px gap lower */
+.game-button {
+  top: calc(var(--safe-top) + 24px + 36px + 10px);
+}
+
+/* The game button's icon is a little bigger: it is the one most tapped */
+.game-button svg {
+  width: 22px;
+  height: 22px;
+}
+
+.game-button-dot {
+  fill: currentColor;
+}
+
+.game-button-count {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  translate: -50% 0;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--champagne);
+  color: var(--ink);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+/* A button to a section the admin closed (the menu, the game, Our Year, the letters, the jar): grey, with a small padlock */
+:is(.menu-button, .year-button, .letters-button, .jar-button, .game-button)[data-locked] {
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+:is(.menu-button, .year-button, .letters-button, .jar-button, .game-button)[data-locked]::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #6d656a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / 11px no-repeat;
+}
+
+/* Nothing else marks a closed button */
+:is(.menu-button, .letters-button)[data-locked] .corner-dot,
+.game-button[data-locked]::before {
+  display: none;
+}
+
+:is(.menu-button, .year-button, .letters-button, .jar-button, .game-button, .sea-trash, .map-pin-dot).is-shaking {
+  animation: menuShake 0.4s ease;
+}
+
+@keyframes menuShake {
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+html[data-theme="light"] .tab-lock {
+  color: var(--on-accent);
+}
+
+/* Switching look: the page animates from the old one to the new one inside a circle that grows from the button
+   (see revealTheme in theme.js), so the default cross-fade is switched off */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+}
+
+/* The floating hearts are left out of that still picture of the page and stay live through the switch, so they keep
+   rising instead of standing still while the circle grows (their old picture is hidden, the live one shows at once) */
+.ambient-bg {
+  view-transition-name: ambient-hearts;
+}
+
+::view-transition-old(ambient-hearts) {
+  display: none;
+}
+
+::view-transition-new(ambient-hearts) {
+  animation: none;
+}
+
+/* The fallback when page transitions are missing: a soft ring of the new colour that spreads from the button and fades */
+.theme-ripple {
+  position: fixed;
+  z-index: 105;
+  border-radius: 50%;
+  border: 3px solid var(--ripple-color);
+  box-shadow: 0 0 40px 10px var(--ripple-color);
+  pointer-events: none;
+}
+
+.theme-toggle {
+  position: fixed;
+  /* In the top corner, above the eyebrow line, so no title width can reach it; the same spot as on the home page */
+  top: calc(24px + var(--safe-top));
+  /* Anchored to the app column, not the window edge, so it stays put on wide screens */
+  inset-inline-end: calc(max(0px, (100vw - 480px) / 2) + 20px);
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid color-mix(in srgb, var(--champagne) 45%, transparent);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--champagne);
+  cursor: pointer;
+}
+
+.theme-toggle[hidden] {
+  display: none;
+}
+
+.theme-toggle-icon {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Dark shows the sun (switch to light); light shows the moon */
+.theme-toggle-icon--moon,
+html[data-theme="light"] .theme-toggle-icon--sun {
+  display: none;
+}
+
+html[data-theme="light"] .theme-toggle-icon--moon {
+  display: block;
+}
+
+/* Page headers sit straight on the ivory page, so their gold deepens to stay readable */
+html[data-theme="light"] .page-ornament {
+  fill: var(--gold-dark);
+}
+
+html[data-theme="light"] .page-eyebrow {
+  color: var(--gold-dark);
+}
+
+/* The sound button: the same round button, right under the theme button, on the home page only */
+.sound-toggle {
+  top: calc(24px + var(--safe-top) + 36px + 10px);
+}
+
+body:not([data-page="home"]) .sound-toggle {
+  display: none;
+}
+
+/* Under the sound button, on the home page only: the admin's section locks */
+.locks-toggle {
+  top: calc(24px + var(--safe-top) + (36px + 10px) * 2);
+}
+
+body:not([data-page="home"]) .locks-toggle {
+  display: none;
+}
+
+.sound-icon {
+  grid-area: 1 / 1;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sound-toggle .sound-icon--off,
+.sound-toggle[aria-pressed="true"] .sound-icon--on {
+  display: none;
+}
+
+.sound-toggle[aria-pressed="true"] .sound-icon--off {
+  display: block;
+}
+

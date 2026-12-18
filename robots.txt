@@ -1,0 +1,3 @@
+# A private app: search engines stay out
+User-agent: *
+Disallow: /

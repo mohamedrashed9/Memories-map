@@ -1,0 +1,437 @@
+/* css/home.css
+   The home page: the map of memories, its pins and its trail, and the secret heart on the title card. */
+
+.sheet--map {
+  background: var(--surface);
+}
+
+.plan-map,
+.plan-editor,
+.game-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: center;
+}
+
+.plan-map > .sheet-title,
+.plan-editor > .sheet-title,
+.game-box > .sheet-title {
+  margin-top: 8px;
+}
+
+/* The home page: the map fills the whole page and the header floats over its top on a glass card */
+.page--map {
+  position: relative;
+  /* The map runs on under the tab bar to the bottom of the screen, so the bar floats over the grid */
+  overflow: visible;
+}
+
+.plan-page-body {
+  position: absolute;
+  inset: 0 0 calc(-1 * (var(--tab-bar-height) + var(--safe-bottom)));
+  display: flex;
+  /* Clips the map's scroll bar: some Android WebViews draw it whatever the CSS says (see .map-scroller) */
+  overflow: hidden;
+}
+
+.map-scroller {
+  flex: 1;
+  display: flex;
+  min-width: 0;
+  /* 24px wider and taller than the page, with the same padding inside: the content stays where it was, while the
+     scroll bars drawn on its edges fall outside the page and are cut off */
+  margin: 0 -24px -24px 0;
+  padding: 0 24px 24px 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* The browser moves nothing here: tabs.js pans the map, or swipes the page on a sideways start */
+  touch-action: none;
+  scrollbar-width: none;
+  /* Left-to-right only for the scroll origin, so scrollLeft counts the same way in every browser; the pins stay RTL */
+  direction: ltr;
+}
+
+.map-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* No scroll bar anywhere in the app, on any browser: everything scrolls by finger (or wheel) like a phone app */
+html,
+body,
+* {
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.map-canvas {
+  /* How far the map reaches past each side of the screen */
+  --map-side: 380px;
+  position: relative;
+  flex: 0 0 auto;
+  width: calc(100% + 2 * var(--map-side));
+  direction: rtl;
+  /* Room under the last pin (added on top of the height plan-map.js sets), so it can scroll up clear of the floating
+     tab bar while the grid still runs to the bottom */
+  box-sizing: content-box;
+  padding-bottom: calc(var(--tab-bar-height) + var(--safe-bottom));
+  background-image: linear-gradient(var(--map-grid) 1px, transparent 1px), linear-gradient(90deg, var(--map-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* The screen-wide strip in the middle of the map where the pins and the trail are laid out */
+.map-track {
+  position: absolute;
+  inset: 0 var(--map-side);
+}
+
+/* The home card has its heart, its title in the same script as every other page's title, and one line under it,
+   close together so the card stays short */
+.map-head {
+  position: absolute;
+  /* Level with the title cards on the other pages */
+  top: var(--safe-top);
+  left: 50%;
+  z-index: 2;
+  translate: -50% 0;
+  /* The map under the card stays scrollable everywhere but on the secret heart */
+  pointer-events: none;
+  padding: 12px 12px 10px;
+}
+
+.map-head h2 {
+  margin-top: 0;
+  /* The same size as the title cards of the other pages */
+  font-size: clamp(1.5rem, 7.4vw, 1.95rem);
+}
+
+.map-head p {
+  margin-top: 2px;
+  min-height: 0;
+  font-size: 0.78rem;
+}
+
+/* The secret heart looks like the ornament of every other page; only seven taps in a row give it away */
+.secret-heart {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 26px;
+  margin: -4px auto 0;
+  pointer-events: auto;
+}
+
+/* No room under it: the title follows straight after the heart */
+.secret-heart .page-ornament {
+  margin: 0;
+}
+
+/* The road ahead past the empty pin: its stroke is a gold gradient that fades out (set in plan-map.js) */
+.map-trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  color: var(--gold);
+}
+
+.map-trail path {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-dasharray: 6 7;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.55;
+}
+
+/* Each kind of memory has its colour (--kind) and the colour of the heart inside its filled dot (--kind-ink) */
+.map-pin,
+.plan-kind {
+  --kind: var(--pin-gold, var(--gold));
+  --kind-ink: var(--tab-current);
+}
+
+[data-kind="occasion"] {
+  --kind: var(--rose);
+  --kind-ink: var(--on-accent);
+}
+
+[data-kind="food"] {
+  --kind: var(--leaf-green);
+  --kind-ink: #1d3324;
+}
+
+[data-kind="travel"] {
+  --kind: #b9a3e3;
+  --kind-ink: #2c2140;
+}
+
+.map-pin {
+  position: absolute;
+  width: 112px;
+  translate: -50% -22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: var(--text);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.map-pin-dot {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--kind);
+  border: 2px solid var(--text);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.map-pin-dot svg {
+  width: 18px;
+  height: 18px;
+  fill: var(--kind-ink);
+  stroke: var(--kind-ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* A plan that has not happened yet: a dashed ring in its colour, the heart drawn in the same colour */
+.map-pin--planned .map-pin-dot {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--kind);
+}
+
+.map-pin--planned .map-pin-dot svg {
+  fill: var(--kind);
+  stroke: var(--kind);
+}
+
+.map-pin--empty .map-pin-dot {
+  background: var(--raised);
+  border-color: color-mix(in srgb, var(--champagne) 50%, transparent);
+}
+
+.map-pin--empty .map-pin-dot svg {
+  fill: none;
+  stroke: var(--champagne);
+}
+
+.map-pin--empty {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.map-pin-label {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.map-pin-date {
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 400;
+}
+
+/* The kinds she picks from in the editor: all four on one line, small */
+/* The kinds are one switch (the sliding pill behind the picked one, segmented-slide.js): the track carries the
+   background, the options are bare */
+.plan-kinds {
+  display: flex;
+  gap: 4px;
+  width: 100%;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--raised);
+}
+
+.plan-kind {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--text);
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.plan-kind::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kind);
+}
+
+.plan-kind[aria-checked="true"] {
+  border-color: var(--kind);
+  background: color-mix(in srgb, var(--kind) 18%, var(--raised));
+  font-weight: 700;
+}
+
+/* The editor of a memory: the words, the kind and the day, each under a small label, and two small saves */
+.plan-editor {
+  gap: 12px;
+}
+
+.plan-editor > .note-field {
+  min-height: 0;
+}
+
+/* The picked pin: a little bigger, with its two buttons over it */
+.map-pin.is-picked .map-pin-dot {
+  transform: scale(1.12);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--kind) 30%, transparent);
+}
+
+/* A pencil and a bin, two round buttons side by side with no box around them, just above the pin's dot (under its
+   words when the header card is in the way). Either way they sit the same 14px away: from the dot's ring above, from the
+   date line below */
+.pin-actions {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  gap: 10px;
+  translate: -50% calc(-100% - 42px);
+  animation: pinActionsIn 0.2s var(--ease) both;
+}
+
+.pin-actions.is-below {
+  translate: -50% 70px;
+}
+
+@keyframes pinActionsIn {
+  from {
+    opacity: 0;
+    scale: 0.85;
+  }
+}
+
+/* The pencil in yellow on a yellow tint, the bin in rose on a rose tint, each with a thin ring of its colour */
+.pin-action {
+  --action: var(--action-edit);
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--action) 55%, transparent);
+  background: color-mix(in srgb, var(--action) 20%, var(--ink));
+  color: var(--action);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.pin-action svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pin-action--delete {
+  --action: var(--action-delete);
+}
+
+.pin-action--delete.is-confirming {
+  background: var(--action-delete);
+  color: var(--on-accent);
+}
+
+html[data-theme="light"] .pin-action {
+  background: color-mix(in srgb, var(--action) 16%, #fff);
+  box-shadow: 0 6px 16px rgba(60, 30, 40, 0.14);
+}
+
+html[data-theme="light"] .pin-action--edit {
+  --action: var(--gold-dark);
+}
+
+/* On the light background the gold trail is too pale, so it takes the darker gold */
+html[data-theme="light"] .map-trail {
+  color: var(--gold-dark);
+}
+
+html[data-theme="light"] .map-trail path {
+  stroke: var(--gold-dark);
+}
+
+.plan-kinds .plan-kind {
+  border-color: transparent;
+  background: transparent;
+}
+
+.plan-kinds .plan-kind[aria-checked="true"] {
+  color: var(--on-accent);
+}
+
+/* The clouds between two parts of the map (clouds.js): cream banks over everything, lit from above */
+.clouds {
+  position: fixed;
+  inset: 0;
+  /* Over everything on the screen: the page, its round buttons, the tab bar and any notice */
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.cloud-veil,
+.cloud-puff {
+  position: absolute;
+  opacity: 1;
+}
+
+.cloud-veil {
+  inset: 0;
+  background: #efe4d8;
+}
+
+.cloud-puff {
+  aspect-ratio: 1.5;
+  background:
+    radial-gradient(closest-side at 34% 40%, #fffaf4 62%, rgba(255, 250, 244, 0) 100%),
+    radial-gradient(closest-side at 62% 34%, #fff6ec 60%, rgba(255, 246, 236, 0) 100%),
+    radial-gradient(closest-side at 50% 58%, #f4e8da 70%, rgba(244, 232, 218, 0) 100%),
+    radial-gradient(closest-side at 72% 62%, #e9d9c9 55%, rgba(233, 217, 201, 0) 100%),
+    radial-gradient(closest-side at 26% 66%, #eee0d1 55%, rgba(238, 224, 209, 0) 100%);
+  will-change: transform;
+}
+
+/* A month with no memories (plan-map.js): a small card in the middle, over the road ahead */
+.map-empty {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 22px;
+  border: 1px solid color-mix(in srgb, var(--champagne) 30%, transparent);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}

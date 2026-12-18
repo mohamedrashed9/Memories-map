@@ -1,0 +1,712 @@
+/* css/chat.css
+   The chat page: the message list, the bubbles (own and other's, the app's own messages), the ticks and the entrance of a new message. */
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  height: min(52vh, 440px);
+  margin-top: 6px;
+  padding: 10px 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  text-align: start;
+  /* The two bubble looks: deep wine for one's own words, a quiet card for the other's */
+  --bubble-mine: linear-gradient(160deg, #7e2539, #5c1727);
+  --bubble-mine-ink: #fbf3ec;
+  --bubble-theirs: #2c2125;
+  --bubble-theirs-ink: var(--text);
+  --bubble-theirs-edge: rgba(255, 232, 220, 0.07);
+  --bubble-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+html[data-theme="light"] .chat-list {
+  --bubble-mine: linear-gradient(160deg, #7e2539, #5c1727);
+  --bubble-mine-ink: #fbf3ec;
+  --bubble-theirs: #ffffff;
+  --bubble-theirs-ink: var(--text);
+  --bubble-theirs-edge: transparent;
+  --bubble-shadow: 0 1px 2px rgba(60, 30, 40, 0.06), 0 6px 16px rgba(60, 30, 40, 0.07);
+}
+
+/* Shown at the top while a batch of older messages is on its way */
+.chat-older {
+  align-self: center;
+  margin: 2px 0 8px;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.chat-empty {
+  margin: auto;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.chat-day {
+  align-self: center;
+  margin: 14px 0 6px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.chat-bubble {
+  /* The words and the time share a line when they fit, the time tucked at the end; a long message pushes it below */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  column-gap: 10px;
+  max-width: 80%;
+  /* A new group stands a little apart from the one before it */
+  margin-top: 9px;
+  padding: 7px 14px 6px;
+  border-radius: 20px;
+  box-shadow: var(--bubble-shadow);
+  animation: chatIn 0.34s var(--ease) backwards;
+  transition: opacity 0.35s ease;
+}
+
+.chat-bubble.is-cont {
+  margin-top: 0;
+}
+
+/* A message that was already on screen is redrawn without its entrance */
+.chat-bubble.is-settled {
+  animation: none;
+}
+
+/* One's own on the right, the other's on the left, as in any chat in Arabic. The corner on the outer side is
+   tucked in at the end of a group (like a tail), and all along it between messages of the same group */
+.chat-bubble.is-mine {
+  align-self: flex-start;
+  border-end-start-radius: 6px;
+  background: var(--bubble-mine);
+  color: var(--bubble-mine-ink);
+}
+
+.chat-bubble.is-theirs {
+  align-self: flex-end;
+  border-end-end-radius: 6px;
+  background: var(--bubble-theirs);
+  border: 1px solid var(--bubble-theirs-edge);
+  color: var(--bubble-theirs-ink);
+}
+
+.chat-bubble.is-mine.is-cont {
+  border-start-start-radius: 6px;
+}
+
+.chat-bubble.is-theirs.is-cont {
+  border-start-end-radius: 6px;
+}
+
+.chat-bubble.is-pending {
+  opacity: 0.75;
+}
+
+.chat-clock.is-offline {
+  font-weight: 700;
+}
+
+/* Who sent the message, kept in the bubble but not shown: the side says who wrote it */
+.chat-name {
+  display: none;
+  flex-basis: 100%;
+  margin-bottom: 1px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0.8;
+}
+
+/* A message the app sent for her (a coupon she used): a small tag above the words, and a dashed edge */
+.chat-via-row {
+  flex-basis: 100%;
+  display: flex;
+}
+
+.chat-via {
+  white-space: nowrap;
+  margin-bottom: 3px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  font-size: 0.62rem;
+  font-weight: 600;
+}
+
+/* The edge is a border, inside the bubble, so it never runs into the message above or below it */
+.chat-bubble.is-app {
+  /* Words stack under the tag, so the bubble is only as wide as its longest line (no empty room on its side) */
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  border: 1.5px dashed color-mix(in srgb, var(--gold) 70%, transparent);
+  /* The time gets its own line under the words, on the right, clear of the dashed edge */
+  padding-bottom: 8px;
+}
+
+.chat-bubble.is-app .chat-via-row {
+  flex-basis: auto;
+}
+
+.chat-bubble.is-app .chat-text {
+  display: flex;
+  flex-direction: column;
+  /* A little smaller than a typed message, since a letter sent by the app can be long */
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+/* A message of the app keeps its time and tick at the bottom left, as a photo does */
+.chat-bubble.is-app .chat-time {
+  float: none;
+  margin: 5px auto 0 0;
+}
+
+/* A message of the app next to another message keeps a small gap, so the two edges never touch */
+.chat-bubble.is-app.is-cont,
+.chat-bubble.is-app + .chat-bubble.is-cont {
+  margin-top: 4px;
+}
+
+/* What "اختارلنا" sent (chat-plate.js): a line a dish, each in its category's colour */
+.chat-plate {
+  align-self: stretch;
+  min-width: 190px;
+  margin-top: 4px;
+}
+
+.chat-plate-lead {
+  display: block;
+  font-size: 0.84rem;
+}
+
+/* The small "منيو" mark at the top of the card, and the recipes button under the dishes */
+.chat-plate-mark {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 3px;
+  font-size: var(--fs-caption);
+  opacity: 0.8;
+}
+
+.chat-plate-mark svg,
+.chat-plate-recipes svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chat-plate-recipes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--pill-gap);
+  width: 100%;
+  height: 32px;
+  margin-top: 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--rose) 55%, transparent);
+  background: color-mix(in srgb, var(--rose) 14%, var(--surface));
+  color: var(--rose);
+  font-size: var(--fs-sub);
+  font-weight: 600;
+}
+
+.chat-plate-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 7px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Its own ground, so the colours read on either side's bubble, in both looks */
+.chat-plate-dish {
+  /* The main dish is always red */
+  --dish-color: var(--rose);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--dish-color) 55%, transparent);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.chat-plate-dish[data-dish="veg"] { --dish-color: var(--menu-green); }
+.chat-plate-dish[data-dish="protein"] { --dish-color: var(--gold); }
+.chat-plate-dish[data-dish="sweet"] { --dish-color: var(--menu-purple); }
+
+.chat-plate-dish svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--dish-color);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chat-text {
+  font-size: 0.93rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.chat-time {
+  /* As in WhatsApp: at the bottom right, on the last line of the words when there is room */
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: 12px;
+  margin-top: 7px;
+  margin-bottom: -4px;
+  font-size: 0.68rem;
+  line-height: 1;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.chat-clock {
+  opacity: 0.6;
+}
+
+/* One tick for sent, two coloured ones once the other one has seen it */
+.chat-ticks {
+  width: 18px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+}
+
+.chat-ticks.is-seen {
+  stroke: var(--gold);
+  opacity: 1;
+}
+
+html[data-theme="light"] .chat-ticks.is-seen {
+  stroke: var(--gold-dark);
+}
+
+/* Under the title card: online, or when the other one was last here */
+.chat-status {
+  position: absolute;
+  top: calc(var(--safe-top) + 76px);
+  left: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.chat-status[hidden] {
+  display: none;
+}
+
+/* A message just sent rises from the box to write, growing from its corner, as in WhatsApp */
+.chat-bubble.is-mine.is-sent:not(.is-settled) {
+  transform-origin: bottom right;
+  animation: chatSent 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.06s backwards;
+}
+
+@keyframes chatSent {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.94);
+  }
+}
+
+/* The send button gives a small press, then pops back */
+.chat-send:active {
+  transform: scale(0.88);
+}
+
+@keyframes chatIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Each kind of message the app sends has its own look (chat-cards.js), the same on both sides; which side it sits on
+   still says who sent it. They are small: a typed message's size or less */
+.chat-bubble.is-app[data-app] {
+  padding: 5px 11px 6px;
+  border-radius: 16px;
+}
+
+.chat-bubble.is-app[data-app] .chat-via {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  background: none;
+  font-size: 0.58rem;
+  opacity: 0.7;
+}
+
+.chat-via svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chat-bubble.is-app[data-app] .chat-time {
+  margin-top: 2px;
+}
+
+/* A letter: cream paper */
+.chat-bubble.is-app[data-app="letter"] {
+  max-width: 72%;
+  background: #f6ead9;
+  border: 1px solid #d9bd92;
+  color: #3a1f25;
+}
+
+.chat-letter {
+  align-self: stretch;
+  text-align: start;
+}
+
+.chat-letter-title {
+  display: block;
+  color: #7a2236;
+  font-size: 0.8rem;
+}
+
+.chat-letter-words {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: 2px 0 0;
+  white-space: pre-line;
+  font-family: var(--font-letter);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.chat-letter.is-open .chat-letter-words {
+  display: block;
+}
+
+/* "I need you": one line with a red edge and a heart that beats */
+.chat-bubble.is-app[data-app="need"] {
+  background: color-mix(in srgb, var(--rose) 20%, var(--surface));
+  border: 1px solid var(--rose);
+  color: var(--text);
+}
+
+.chat-need {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.86rem;
+}
+
+.chat-need-heart {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: var(--rose);
+  animation: chatNeedBeat 1.3s ease-in-out infinite;
+}
+
+@keyframes chatNeedBeat {
+  15%,
+  45% {
+    transform: scale(1.2);
+  }
+
+  30% {
+    transform: scale(1);
+  }
+}
+
+/* A coupon: a gold ticket, notched at its tear line */
+.chat-bubble.is-app[data-app="coupon"] {
+  background: linear-gradient(140deg, #f3e2c4, #d9b275);
+  border: 1px solid #b08a4e;
+  color: #3b2410;
+}
+
+.chat-ticket {
+  align-self: stretch;
+  min-width: 150px;
+  text-align: center;
+}
+
+.chat-ticket-lead {
+  position: relative;
+  display: block;
+  padding-bottom: 4px;
+  border-bottom: 1.5px dashed rgba(59, 36, 16, 0.4);
+  font-size: 0.66rem;
+}
+
+/* The two notches: bites of the chat's ground out of the ticket's sides */
+.chat-ticket-lead::before,
+.chat-ticket-lead::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.chat-ticket-lead::before {
+  right: -17px;
+}
+
+.chat-ticket-lead::after {
+  left: -17px;
+}
+
+.chat-ticket-name {
+  display: block;
+  padding-top: 4px;
+  font-size: 0.84rem;
+}
+
+.chat-ticket.is-veto .chat-ticket-name {
+  color: #a3213f;
+}
+
+/* What "اختارلنا" chose: its list of dishes, inside the dashed gold edge every app message starts with */
+.chat-bubble.is-app[data-app="food"] .chat-plate {
+  min-width: 150px;
+  margin-top: 2px;
+}
+
+.chat-bubble.is-app[data-app="food"] .chat-plate-lead {
+  font-size: 0.72rem;
+}
+
+.chat-bubble.is-app[data-app="food"] .chat-plate-list {
+  gap: 3px;
+  margin-top: 3px;
+}
+
+.chat-bubble.is-app[data-app="food"] .chat-plate-dish {
+  gap: 8px;
+  padding: 2px 9px;
+  border-radius: 9px;
+  font-size: 0.75rem;
+}
+
+.chat-bubble.is-app[data-app="food"] .chat-plate-dish svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* The clock of a message still on its way, where the tick will be */
+.chat-ticks.is-waiting path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Hearts, answers, voice and the pinned message (chat-actions.js, chat-voice.js) ---------- */
+
+/* Only a sideways move belongs to the message (it answers it); up and down still scroll the chat */
+.chat-bubble[data-id] {
+  position: relative;
+  touch-action: pan-y;
+}
+
+.chat-bubble.is-swiping {
+  transition: none;
+}
+
+.chat-bubble:not(.is-swiping) {
+  transition: translate 0.25s var(--ease);
+}
+
+/* The heart(s) hanging at the bottom corner of a message */
+.chat-heart {
+  position: absolute;
+  bottom: -12px;
+  left: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  font-size: 0.72rem;
+  line-height: 1.5;
+  direction: ltr;
+}
+
+.chat-bubble:has(.chat-heart) {
+  margin-bottom: 12px;
+}
+
+/* The message it answers, quoted at the top: who wrote it and its words */
+.chat-quote {
+  flex-basis: 100%;
+  display: flex;
+  flex-direction: column;
+  margin: 2px 0 6px;
+  padding: 5px 10px;
+  border-inline-start: 3px solid var(--rose);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ink) 18%, transparent);
+  font-size: var(--fs-sub);
+}
+
+.chat-quote b {
+  color: var(--rose);
+  font-weight: 700;
+}
+
+.chat-quote span {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  opacity: 0.8;
+}
+
+/* A message found from the pinned bar or a quote glows for a moment */
+.chat-bubble.is-found {
+  animation: chatFound 1.2s ease-out;
+}
+
+@keyframes chatFound {
+  30% {
+    box-shadow: 0 0 0 3px var(--gold);
+  }
+}
+
+/* A voice message: play, a line that fills from right to left, and its length */
+.chat-voice {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 190px;
+  padding: 2px 0;
+}
+
+.chat-voice-play {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 14%, transparent);
+}
+
+.chat-voice-play svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.chat-voice-line {
+  position: relative;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 25%, transparent);
+  overflow: hidden;
+}
+
+/* Starts on the right and fills towards the left */
+.chat-voice-line i {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  width: 0;
+  background: currentColor;
+}
+
+.chat-voice-time {
+  font-size: var(--fs-caption);
+  direction: ltr;
+  opacity: 0.8;
+}
+
+/* The pinned message, under the title: its words and a pin, a tap goes to it */
+.chat-pinned {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 18px 6px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--champagne) 35%, transparent);
+  color: var(--text);
+  font-size: var(--fs-sub);
+  text-align: start;
+}
+
+.chat-pinned[hidden] {
+  display: none;
+}
+
+.chat-pinned-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chat-pinned svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--champagne);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

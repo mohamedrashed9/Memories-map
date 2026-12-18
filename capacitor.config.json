@@ -1,0 +1,12 @@
+{
+  "appId": "com.ourstory.app",
+  "appName": "Memories Map",
+  "webDir": "android-web",
+  "server": {
+    "url": "https://your-app.pages.dev",
+    "cleartext": false
+  },
+  "android": {
+    "backgroundColor": "#140d10"
+  }
+}

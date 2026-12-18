@@ -1,0 +1,394 @@
+/* css/login.css
+   The sign-in screen: the cover's colours with gold contour lines and the names, a wave down into the form,
+   and how it moves when the keyboard opens. */
+
+/* Over everything, from the first paint, while no one is signed in on this phone (data-auth is set by theme.js) */
+/* Exactly as tall as what the keyboard leaves (--login-visible, cloud-sync.js), and it never scrolls: the form keeps
+   its size and the top with the names takes whatever room is left, so nothing is ever pushed off the screen */
+.login-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--login-visible, 100%);
+  z-index: 300;
+  display: none;
+  flex-direction: column;
+  background: var(--surface);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+html[data-auth="needed"] .login-screen {
+  display: flex;
+}
+
+.login-screen.is-leaving {
+  animation: loginOut 0.6s var(--ease) forwards;
+}
+
+@keyframes loginOut {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+/* ---------- the top ---------- */
+.login-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* All the room the form leaves; it gets smaller on its own when the keyboard opens */
+  flex: 1 1 auto;
+  min-height: 150px;
+  padding: calc(var(--safe-top) + 10px) 24px 120px;
+  background: radial-gradient(120% 90% at 50% 35%, var(--intro-glow), var(--ink) 85%);
+  color: var(--scene-shine);
+  text-align: center;
+  overflow: hidden;
+}
+
+.login-hero .page-ornament,
+html[data-theme="light"] .login-hero .page-ornament {
+  width: 22px;
+  height: 22px;
+  margin: 0 0 6px;
+  fill: var(--rose);
+  animation: loginBeat 2.6s ease-in-out infinite;
+}
+
+@keyframes loginBeat {
+  0%, 60%, 100% { transform: scale(1); }
+  30% { transform: scale(1.18); }
+}
+
+.login-eyebrow {
+  font-family: var(--font-name);
+  font-style: italic;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.login-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 4px;
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 0.98;
+  color: var(--scene-shine);
+}
+
+/* The same spacing as the names on the intro: the padding keeps the tall letters (M, S) clear, the negative
+   margin takes that room back, and the small offsets even out the space above and under the & */
+.login-name {
+  display: block;
+  position: relative;
+  font-size: 2.75rem;
+  line-height: 1.25;
+  padding: 0.35em 0.5em 0.25em;
+  margin: -0.3em 0 -0.36em;
+}
+
+.login-name:first-child {
+  top: 7px;
+}
+
+.login-name:last-child {
+  top: 4px;
+}
+
+/* The ampersand between two hairlines, like a monogram (sized as on the intro) */
+.login-and {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 2px;
+  font-family: var(--font-name);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--rose);
+}
+
+.login-and::before,
+.login-and::after {
+  content: "";
+  width: 54px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.login-and::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* Contour lines in gold over the colours of the cover (the svg is only used as a mask, so it takes the theme's gold) */
+.login-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--gold);
+  -webkit-mask: url("../images/login-topo.svg") center / cover no-repeat;
+  mask: url("../images/login-topo.svg") center / cover no-repeat;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.login-hero > * {
+  position: relative;
+}
+
+/* The wave at the bottom of the top, in the colour of the form under it */
+.login-hero > .login-wave {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 130px;
+  fill: var(--surface);
+}
+
+/* A thin gold line along the top of the wave only */
+.login-wave-edge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--gold) 55%, transparent);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ---------- the form ---------- */
+.login-card {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 420px);
+  /* "Sign in" sits up in the high part of the wave, like the design */
+  margin: -78px auto 0;
+  position: relative;
+  padding: 4px 28px calc(var(--safe-bottom) + 28px);
+  animation: walletEmptyPop 0.6s var(--ease) both;
+}
+
+.login-heading {
+  align-self: flex-start;
+  margin: 0 0 22px;
+  font-family: var(--font-ui);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.login-label {
+  margin-top: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Each field is a line: an icon, the box and, for the password, the eye; the line turns rose while typing */
+.login-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 1.5px solid var(--line);
+  transition: border-color 0.25s ease;
+}
+
+.login-line:focus-within {
+  border-color: var(--rose);
+}
+
+.login-icon,
+.login-eye svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A thin upright line between the icon and the text, like the design */
+.login-icon + .login-field {
+  padding-left: 10px;
+  border-left: 1px solid var(--line);
+  height: 22px;
+  margin: 12px 0;
+}
+
+.login-line:focus-within .login-icon {
+  stroke: var(--rose);
+}
+
+.login-field {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 2px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+/* The password's dots: the app's font draws them as small squares, the phone's own font as round dots */
+.login-field[type="password"] {
+  font-family: Roboto, "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.14em;
+}
+
+/* The placeholder's dots stay round when the eye turns the field into plain text */
+#login-password::placeholder {
+  font-family: Roboto, "Segoe UI", Arial, sans-serif;
+  letter-spacing: 0.14em;
+}
+
+.login-field::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.login-eye {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: -8px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.login-eye[aria-pressed="true"] svg {
+  stroke: var(--rose);
+}
+
+.login-error {
+  min-height: 1.4em;
+  margin-top: 12px;
+  font-size: 0.8rem;
+  color: var(--rose);
+}
+
+.login-submit {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--cta);
+  color: #fff;
+  font: inherit;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--cta) 35%, transparent);
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.login-submit:active {
+  transform: scale(0.98);
+}
+
+.login-submit:disabled {
+  opacity: 0.7;
+}
+
+/* With the keyboard up the top is a band with the names on one line, so the header, both fields and the button all
+   stay on screen above the keyboard */
+.login-screen.is-typing .login-hero {
+  min-height: 110px;
+  padding-bottom: 70px;
+}
+
+.login-screen.is-typing .login-hero .page-ornament,
+.login-screen.is-typing .login-eyebrow {
+  display: none;
+}
+
+.login-screen.is-typing .login-title {
+  flex-direction: row;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+}
+
+.login-screen.is-typing .login-name {
+  top: 0;
+  margin: -0.3em -0.3em -0.36em;
+  font-size: 2.1rem;
+}
+
+.login-screen.is-typing .login-and {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.login-screen.is-typing .login-and::before,
+.login-screen.is-typing .login-and::after {
+  display: none;
+}
+
+.login-screen.is-typing .login-wave {
+  height: 90px;
+}
+
+.login-screen.is-typing .login-card {
+  margin-top: -50px;
+  padding-bottom: 14px;
+}
+
+.login-screen.is-typing .login-heading {
+  margin-bottom: 10px;
+  font-size: 1.6rem;
+}
+
+.login-screen.is-typing .login-error {
+  margin-top: 6px;
+}
+
+/* A short phone with a tall keyboard: the labels go (the icons and the hints in the fields still say what is
+   what) and the fields come closer, so the button is never under the keyboard */
+.login-screen.is-tight .login-label {
+  display: none;
+}
+
+.login-screen.is-tight .login-heading {
+  margin-bottom: 4px;
+  font-size: 1.4rem;
+}
+
+.login-screen.is-tight .login-field {
+  height: 40px;
+}
+
+.login-screen.is-tight .login-error {
+  min-height: 1em;
+}
+
+html[data-theme="light"] .login-title {
+  color: var(--tab-current);
+}
+
+html[data-theme="light"] .login-eyebrow {
+  color: var(--gold-dark);
+}
+
+html[data-theme="light"] .login-hero::before {
+  background: var(--gold-dark);
+  opacity: 0.4;
+}

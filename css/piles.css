@@ -1,0 +1,184 @@
+/* css/piles.css
+   The swipeable piles shared by the photos and the letters: how the cards stack, lean and fly away. */
+
+.album-pile,
+.deck-pile {
+  position: relative;
+  /* Narrower than the page so the fanned-out cards at the sides stay fully on screen */
+  width: min(calc(100% - 40px), 300px);
+  height: min(100%, 560px);
+  container-type: size;
+}
+
+/* A fixed height to centre the stack on, so its base line never moves with the photo's shape */
+.album-pile {
+  --stack-h: min(100cqh, 115cqw);
+}
+
+.deck-pile {
+  --stack-h: calc(100cqh - 12px);
+  /* Narrower than the album pile: the cards lean, and their tilted corners must stay on screen */
+  width: min(calc(100% - 90px), 280px);
+}
+
+.swipe-card {
+  --depth: 0;
+  --card-scale: 0.93;
+  position: absolute;
+  left: 50%;
+  /* All cards share one base line, placed so the top card sits in the middle of the pile */
+  bottom: calc(50cqh - var(--stack-h, 100cqh) * var(--card-scale) / 2);
+  touch-action: none;
+  cursor: grab;
+  /* Every card pivots on its bottom edge, so the three share one base and only their tops fan out */
+  transform-origin: 50% 100%;
+  transform: translate(-50%, 0) translate(var(--drag-x, 0px), var(--drag-y, 0px))
+    rotate(calc(var(--tilt, 0deg) + var(--drag-tilt, 0deg))) scale(var(--card-scale));
+  /* Moved by transform only, so the card keeps its own layer and a drag never repaints */
+  will-change: transform;
+  transition: transform 0.5s var(--ease), opacity 0.35s ease;
+}
+
+.swipe-card.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.swipe-card.is-thrown {
+  transform: translate(-50%, 0) translate(var(--throw-x, 0%), 0) rotate(var(--throw-spin, 0deg));
+  opacity: 0;
+  pointer-events: none;
+  /* It stays solid while it is over the pile and fades only as it leaves, so two cards never show through each other */
+  transition: transform 0.45s cubic-bezier(0.3, 0.6, 0.4, 1), opacity 0.2s ease-in 0.25s;
+}
+
+/* A card coming back plays the throw backwards: the same path and spin, the throw's curve reversed, fading in while
+   it is still outside the pile so it is solid by the time it lands */
+.swipe-card.is-returning,
+.swipe-card.is-thrown.is-returning {
+  opacity: 1;
+  transition: transform 0.45s cubic-bezier(0.6, 0, 0.7, 0.4), opacity 0.2s ease-out;
+}
+
+/* Photos: no frame, just the photo in its own shape with rounded corners */
+.album-print {
+  /* Never taller than the stack the pile is centred on, or a tall photo would ride up over the page title */
+  height: min(var(--stack-h), calc(100cqw / var(--ratio, 1)));
+  aspect-ratio: var(--ratio, 1);
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.photo-clip {
+  display: block;
+  height: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  /* What shows while the photo is still on its way: a plain print, not an empty frame */
+  background: linear-gradient(160deg, #3a2e33, #241c20);
+}
+
+.print-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease-out;
+}
+
+.print-photo.is-loaded {
+  opacity: 1;
+}
+
+/* Letters: one card per feeling, in three quiet tints */
+.deck-card {
+  width: 100%;
+  height: calc(100% - 12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+.deck-card--0 {
+  background: linear-gradient(160deg, var(--deck-0-from), var(--deck-0-to));
+}
+
+.deck-card--1 {
+  background: linear-gradient(160deg, var(--deck-1-from), var(--deck-1-to));
+}
+
+.deck-card--2 {
+  background: linear-gradient(160deg, var(--deck-2-from), var(--deck-2-to));
+}
+
+.deck-card.is-locked {
+  filter: saturate(0.6) brightness(0.9);
+}
+
+.deck-card.is-locked .deck-card-title,
+.deck-card.is-locked .deck-card-heart-wrap {
+  opacity: 0.7;
+}
+
+.deck-card-heart-wrap {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 6px;
+  border-radius: 50%;
+  background: var(--rose-soft);
+}
+
+.deck-card-heart {
+  width: 24px;
+  height: 24px;
+  fill: var(--rose);
+}
+
+.deck-card-kicker {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.deck-card-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.35;
+  /* A long title that must wrap breaks into even lines instead of leaving one word alone */
+  text-wrap: balance;
+}
+
+/* A gold-edged pill, like the slim lines under the page headers */
+.deck-card-state {
+  margin-top: 10px;
+  padding: 5px 14px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  border-radius: 999px;
+  font-size: 0.76rem;
+  color: var(--champagne);
+}
+
+.deck-card.is-locked .deck-card-state {
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+html[data-theme="light"] .deck-card-state {
+  border-color: color-mix(in srgb, var(--gold-dark) 45%, transparent);
+  color: var(--gold-dark);
+}
+
+html[data-theme="light"] .deck-card.is-locked .deck-card-state {
+  border-color: var(--line);
+  color: var(--muted);
+}

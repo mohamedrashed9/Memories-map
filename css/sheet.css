@@ -1,0 +1,289 @@
+/* css/sheet.css
+   The sheet that opens over everything: messages, letters, questions and the note field. */
+
+/* Every sheet opens as a card in the middle of the screen */
+.sheet {
+  position: fixed;
+  inset: auto;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(calc(100% - 24px), 456px);
+  max-height: 88dvh;
+  margin: 0;
+  padding: 28px 20px 22px;
+  border: 1px solid color-mix(in srgb, var(--champagne) 20%, transparent);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+}
+
+/* Only the body scrolls, so the X in the corner stays where it is however far the content goes */
+.sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: sheetIn 0.4s var(--ease);
+}
+
+#sheet-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sheet::backdrop {
+  background: var(--scrim);
+  backdrop-filter: blur(4px);
+}
+
+/* The way out mirrors sheetIn: a little smaller and faded, with the backdrop fading too */
+.sheet.is-closing {
+  animation: sheetOut 0.32s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+  pointer-events: none;
+}
+
+.sheet.is-closing::backdrop {
+  animation: backdropOut 0.32s ease-in-out forwards;
+}
+
+@keyframes sheetOut {
+  to {
+    transform: scale(0.9) translateY(36px);
+    opacity: 0;
+  }
+}
+
+@keyframes backdropOut {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sheetIn {
+  from {
+    transform: scale(0.94) translateY(12px);
+    opacity: 0;
+  }
+}
+
+.sheet-close,
+.lightbox-close {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 232, 220, 0.12);
+  color: var(--text);
+}
+
+.sheet-close {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  left: 14px;
+  width: 34px;
+  height: 34px;
+  background: var(--raised);
+}
+
+.sheet-close svg,
+.lightbox-close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sheet-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.sheet-icon {
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.sheet-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Without an icon above it, the title is pushed below the close button in the corner */
+.sheet-confirm > .sheet-title:first-child {
+  margin-top: 30px;
+}
+
+.sheet-text {
+  max-width: 32ch;
+  font-size: 0.84rem;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.sheet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.sheet-actions .pill-button {
+  width: 100%;
+}
+
+/* Two buttons always stand side by side, sharing the width */
+:is(.sheet-actions, .attach-choices):has(> .pill-button:first-child + .pill-button:last-child) {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  width: 100%;
+}
+
+:is(.sheet-actions, .attach-choices):has(> .pill-button:first-child + .pill-button:last-child) > .pill-button {
+  flex: 1 1 0;
+  width: auto;
+  min-width: 0;
+  padding-inline: 8px;
+}
+
+/* A letter is paper: ivory, with the text written out letter by letter */
+.sheet--letter {
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.sheet-letter {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  /* Room under the close button in the top corner, so the greeting never runs under it */
+  padding-top: 34px;
+  font-family: var(--font-letter);
+}
+
+/* The names at the top and the bottom are in English, in the same hand as the page titles */
+.letter-dear {
+  align-self: flex-end;
+  font-family: var(--font-script);
+  font-size: 1.7rem;
+  line-height: 1.3;
+  color: var(--rose);
+}
+
+.letter-body {
+  font-size: 1.2rem;
+  line-height: 1.85;
+}
+
+.letter-sign {
+  align-self: flex-start;
+  font-family: var(--font-script);
+  font-size: 1.7rem;
+  line-height: 1.3;
+  color: var(--rose);
+  opacity: 0;
+  transition: opacity 0.6s ease var(--ink-end, 2.4s);
+}
+
+.is-inking .letter-sign {
+  opacity: 1;
+}
+
+.ink-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.ink-letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0.08em);
+}
+
+.is-inking .ink-letter {
+  animation: inkIn 0.35s ease-out var(--ink-delay, 0s) forwards;
+}
+
+@keyframes inkIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.note-field {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  resize: none;
+  /* A short answer box: about two lines, so the sheet stays compact */
+  height: 72px;
+}
+
+.note-field::placeholder {
+  color: var(--muted);
+}
+
+/* A field left empty when save was tapped (hasText in ui.js) */
+.note-field[aria-invalid="true"] {
+  border-color: var(--action-delete);
+}
+
+.note-field.is-shaking {
+  animation: menuShake 0.4s ease;
+}
+
+/* The icon, title and centred column that open the small info sheets (weekly score, coming days) */
+.sheet-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.sheet-box-title {
+  margin-top: 8px;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+/* Two buttons side by side under a question in a popup: the quiet one (cancel) and the rose one (confirm) */
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+.confirm-actions .pill-button {
+  flex: 1;
+}
+
+/* A small form in a popup: a title, its fields, a quiet note and the two buttons (the jar) */
+.sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sheet-form-note {
+  font-size: var(--fs-sub);
+  color: var(--muted);
+}

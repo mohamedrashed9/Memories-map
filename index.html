@@ -1,0 +1,600 @@
+<!-- index.html -->
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>Memories Map</title>
+    <meta name="description" content="حكايتنا بدأت هنا — آدم ونور" />
+    <meta name="theme-color" content="#140d10" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/png" href="images/site/icon-rounded.png" />
+    <link rel="apple-touch-icon" href="images/site/icon-rounded.png" />
+    <link rel="preload" href="fonts/PlayfairDisplay-SemiBoldItalic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/Cairo-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/Cairo-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/Cairo-Bold.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/GreatVibes-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="js/theme.js?v=1bbed4a3"></script>
+    <link rel="stylesheet" href="css/base.css?v=4c353296" />
+    <link rel="stylesheet" href="css/shell.css?v=bc6d29e8" />
+    <link rel="stylesheet" href="css/tab-bar.css?v=e486807c" />
+    <link rel="stylesheet" href="css/corner-buttons.css?v=66895157" />
+    <link rel="stylesheet" href="css/need-me.css?v=95c9cc24" />
+    <link rel="stylesheet" href="css/page-title.css?v=6ea00ec3" />
+    <link rel="stylesheet" href="css/games.css" />
+    <link rel="stylesheet" href="css/recipes.css" />
+    <link rel="stylesheet" href="css/jar.css" />
+    <link rel="stylesheet" href="css/year.css" />
+    <link rel="stylesheet" href="css/sheet.css?v=c5a54153" />
+    <link rel="stylesheet" href="css/intro.css?v=6404cbf2" />
+    <link rel="stylesheet" href="css/login.css?v=371abb00" />
+    <link rel="stylesheet" href="css/home.css?v=54349ad4" />
+    <link rel="stylesheet" href="css/month-strip.css?v=1e719cc9" />
+    <link rel="stylesheet" href="css/trash.css?v=7502caad" />
+    <link rel="stylesheet" href="css/story.css?v=f54db043" />
+    <link rel="stylesheet" href="css/piles.css?v=ae0f0612" />
+    <link rel="stylesheet" href="css/letters.css?v=cb68aeaf" />
+    <link rel="stylesheet" href="css/photos.css?v=e9bac5a2" />
+    <link rel="stylesheet" href="css/scratch.css?v=98a15ed3" />
+    <link rel="stylesheet" href="css/album.css?v=9c098d00" />
+    <link rel="stylesheet" href="css/menu.css?v=a9a93597" />
+    <link rel="stylesheet" href="css/chat.css?v=9745c501" />
+    <link rel="stylesheet" href="css/chat-compose.css?v=6de9744c" />
+    <link rel="stylesheet" href="css/chat-layout.css?v=39dbedf5" />
+    <link rel="stylesheet" href="css/game.css?v=535e81ad" />
+    <link rel="stylesheet" href="css/game-start.css?v=d4afa87a" />
+    <link rel="stylesheet" href="css/game-round.css?v=8aa664ae" />
+    <link rel="stylesheet" href="css/secret.css?v=6fcf193e" />
+    <link rel="stylesheet" href="css/admin.css?v=8a1ff429" />
+    <link rel="stylesheet" href="css/brand.css" />
+  </head>
+  <body>
+    <!-- The one shape drawn with <use href="#heart-shape">: the secret heart, the letter cards and the confetti -->
+    <svg class="svg-sprite" aria-hidden="true">
+      <symbol id="heart-shape" viewBox="0 0 32 32">
+        <path d="M16 6a10 10 0 1 0 0 20 10 10 0 1 0 0-20Z" />
+      </symbol>
+    </svg>
+
+    <!-- Floating hearts behind the app -->
+    <div class="ambient-bg" id="ambient-bg" aria-hidden="true"></div>
+
+    <!-- Sign-in: only the two of them get in, once on each phone (cloud-sync.js); shown over everything until then -->
+    <div class="login-screen" id="login-screen" role="dialog" aria-modal="true" aria-label="Sign in" lang="en" dir="ltr">
+      <!-- The top: the cover's colours with gold contour lines, the names on it, and a wave down into the form -->
+      <div class="login-hero" aria-hidden="true">
+        <svg class="page-ornament"><use href="#heart-shape" /></svg>
+        <span class="login-eyebrow">Only for us</span>
+        <div class="login-title">
+          <span class="login-name">Adam</span>
+          <span class="login-and">&amp;</span>
+          <span class="login-name">Nour</span>
+        </div>
+        <svg class="login-wave" viewBox="0 0 390 130" preserveAspectRatio="none"><path d="M0 62 C 45 8 120 -4 185 34 C 250 72 300 118 390 104 L390 130 L0 130 Z" /><path class="login-wave-edge" d="M0 62 C 45 8 120 -4 185 34 C 250 72 300 118 390 104" /></svg>
+      </div>
+      <form class="login-card" id="login-form" novalidate>
+        <h1 class="login-heading">Sign in</h1>
+        <label class="login-label" for="login-email">Email</label>
+        <div class="login-line">
+          <svg class="login-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="M4 7l8 6 8-6" /></svg>
+          <input class="login-field" id="login-email" type="email" name="username" autocomplete="username" inputmode="email" dir="ltr" placeholder="you@email.com" />
+        </div>
+        <label class="login-label" for="login-password">Password</label>
+        <div class="login-line">
+          <svg class="login-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" /><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" /></svg>
+          <input class="login-field" id="login-password" type="password" name="password" autocomplete="current-password" dir="ltr" placeholder="••••••••••" />
+          <button type="button" class="login-eye" id="login-eye" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+          </button>
+        </div>
+        <p class="login-error" id="login-error" role="alert"></p>
+        <button type="submit" class="login-submit" id="login-submit">Sign in</button>
+        <!-- Only when Adam switched to his other account and has not signed into it yet (cloud-sync.js) -->
+      </form>
+    </div>
+
+    <!-- Cover: stars gather into a heart, the names and our line rise under it, and the story opens by itself or with a tap anywhere (intro.js) -->
+    <div id="intro-screen" class="intro-screen" aria-label="Adam &amp; Nour">
+      <canvas class="intro-sky" id="intro-sky" aria-hidden="true"></canvas>
+      <div class="intro-stage">
+        <h1 class="intro-names" lang="en" dir="ltr"><span class="intro-name">Adam</span><span class="intro-amp">&amp;</span><span class="intro-name">Nour</span></h1>
+      </div>
+      <footer class="intro-footer" lang="en" dir="ltr">Made with <span class="intro-heart">🤎</span> by Adam</footer>
+    </div>
+
+    <!-- The app: six pages (the letters open from the photos page, the menu from the map), one on screen at a time, switched by the tab bar -->
+    <main id="main-content" class="app hidden">
+      <section class="page page--map is-active" data-page="home" aria-label="خريطة ذكرياتنا">
+        <!-- The map fills the whole page; the header floats over it on a glass card -->
+        <div class="plan-page-body" id="plan-map"></div>
+        <header class="page-head map-head">
+          <!-- The secret heart: seven taps in a row open the secret, with no sign before the seventh -->
+          <button type="button" class="secret-heart" id="secret-heart" aria-label="قلب">
+            <svg class="page-ornament" aria-hidden="true"><use href="#heart-shape" /></svg>
+          </button>
+          <h2>Moments</h2>
+          <p id="plan-summary"></p>
+        </header>
+        <!-- The months of the memories on the map, hanging from the title card (month-strip.js); the year under them -->
+        <div class="month-dock" id="month-dock" hidden>
+          <svg class="dock-shape" aria-hidden="true"><path class="dock-year-line" /><path class="dock-year-fill" /><path class="dock-line" /><path class="dock-fill" /></svg>
+          <div class="home-months" id="home-months">
+            <span class="month-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+            <div class="home-months-track" role="radiogroup" aria-label="الشهور"></div>
+          </div>
+          <button type="button" class="home-year" id="home-year" aria-label="اختار السنة"><span></span></button>
+        </div>
+        <!-- Opens Our Menu (a sub-page of home), where the game button used to be; the dot stays until it was opened once -->
+        <button type="button" class="corner-button menu-button" id="menu-button" aria-label="منيو الأكل">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 2v7a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3Zm0 0v7" />
+          </svg>
+          <span class="corner-dot" aria-hidden="true"></span>
+        </button>
+        <!-- Opens the heart game, under the menu button; the badge shows how many bricks of the house are built -->
+        <button type="button" class="game-button" id="game-button" aria-label="لعبة الطوب">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7.5 7h9a4.5 4.5 0 0 1 4.4 3.6l.9 4.7a2.6 2.6 0 0 1-4.5 2.2L15.6 16H8.4l-1.7 1.5a2.6 2.6 0 0 1-4.5-2.2l.9-4.7A4.5 4.5 0 0 1 7.5 7Z" />
+            <path d="M8 10v3M6.5 11.5h3" />
+            <circle class="game-button-dot" cx="15.5" cy="10.8" r="0.6" />
+            <circle class="game-button-dot" cx="17.2" cy="12.6" r="0.6" />
+          </svg>
+          <span class="game-button-count" id="game-button-count"></span>
+        </button>
+        <!-- What was deleted from the map in the last 30 days (trash.js) -->
+        <button type="button" class="sea-trash" id="sea-trash" data-trash="plan" aria-label="المحذوفات" hidden>
+          <svg viewBox="0 0 72 52" aria-hidden="true">
+            <g clip-path="url(#sea-above)">
+              <g class="sea-rise">
+                <g class="sea-float"><use href="#sea-bottle" /></g>
+              </g>
+            </g>
+            <ellipse class="sea-ripple" cx="36" cy="38" rx="22" ry="5" />
+            <circle class="sea-drop" cx="30" cy="36" r="1.8" />
+            <circle class="sea-drop" cx="37" cy="35" r="1.3" />
+            <circle class="sea-drop" cx="43" cy="36" r="1.6" />
+            <path class="sea-wave" d="M-6 37c6-3 12-3 18 0s12 3 18 0 12-3 18 0 12 3 18 0" />
+            <path class="sea-wave sea-wave--low" d="M8 45c5-2.500 10-2.500 15 0s10 2.500 15 0M40 49c5-2.500 9-2.500 14 0" />
+          </svg>
+        </button>
+      </section>
+
+      <section class="page" data-page="story" aria-label="حكايتنا">
+        <!-- Our Year opens from the top-right corner, where other pages have their back arrow -->
+        <button type="button" class="corner-button year-button" id="year-button" data-open="year" aria-label="سنتنا"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14 10l6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2Z" /></svg></button>
+        <!-- The green + in the top corner adds a day to the timeline (story.js); a long press on a day changes or deletes it -->
+        <button type="button" class="corner-button story-add-button" id="story-add" aria-label="ضيف يوم" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+        <!-- What was deleted from Memories Map: the bottle of the map, floating at the bottom of the page (sea-trash.js) -->
+        <button type="button" class="page-bottle" data-trash="moment" aria-label="المحذوفات" hidden>
+          <svg viewBox="0 0 72 52" aria-hidden="true">
+            <g clip-path="url(#sea-above)"><g class="sea-rise"><g class="sea-float"><use href="#sea-bottle" /></g></g></g>
+            <ellipse class="sea-ripple" cx="36" cy="38" rx="22" ry="5" />
+            <path class="sea-wave" d="M-6 37c6-3 12-3 18 0s12 3 18 0 12-3 18 0 12 3 18 0" />
+          </svg>
+        </button>
+        <header class="page-head">
+          <h2>Timeline</h2>
+        </header>
+        <!-- The gold bar under the header: the countdown to the nearest day still ahead (countdown.js). A tap on a day
+             opens its counter in a popup (occasions.js) -->
+        <div class="story-bar" id="story-bar">
+          <p class="wedding-countdown" id="wedding-countdown">
+            <span class="countdown-title" id="countdown-title"></span>
+            <span class="countdown-dot">·</span>
+            <span class="countdown-clock" dir="ltr"><span id="countdown-hours">00</span>:<span id="countdown-minutes">00</span>:<span class="countdown-seconds" id="countdown-seconds">00</span></span>
+            <span class="countdown-dot">·</span>
+            <span class="countdown-days"><b id="countdown-days">0</b> <span id="countdown-unit">يوم</span></span>
+            <span class="countdown-done" id="countdown-done"></span>
+          </p>
+        </div>
+        <ol class="timeline">
+          <li class="moment">
+            <time>14 مارس 1999</time>
+            <h3>يوم ميلادي</h3>
+            <p>يوم عادي جدًا، بس كان بداية كل حاجة.</p>
+          </li>
+          <li class="moment">
+            <time>21 يوليو 2001</time>
+            <h3>يوم ميلادك</h3>
+            <p>جت الدنيا في عز الصيف.</p>
+          </li>
+          <li class="moment moment--engagement">
+            <time data-engagement>20 يونيو 2026</time>
+            <h3>يوم التخرج</h3>
+            <p>أخيرًا خلصنا، والصور كلها طلعت حلوة.</p>
+          </li>
+          <li class="moment moment--next">
+            <time data-wedding>15 مارس 2027</time>
+            <h3>السفرية الجاية</h3>
+            <p>التذاكر اتحجزت، فاضل بس نجهز الشنط.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="page page--chat" data-page="chat" aria-label="الشات">
+        <header class="page-head">
+          <h2>Chat</h2>
+        </header>
+        <!-- Under the title: whether the other one is online, or when they were last here (chat.js) -->
+        <p class="chat-status" id="chat-status" hidden></p>
+        <!-- The message pinned for both of them; a tap goes to it (chat-actions.js) -->
+        <button type="button" class="chat-pinned" id="chat-pinned" hidden>
+          <span class="chat-pinned-text"></span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 5 3 3v2H7v-2l3-3Z" /><path d="M12 14v6" /></svg>
+        </button>
+        <!-- Back to the page before the chat (the tab bar is hidden here, like a conversation in WhatsApp) -->
+        <button type="button" class="corner-button page-back chat-back" id="chat-back" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+        <!-- The messages between the two of them, live from Firebase (chat.js) -->
+        <div class="chat-list" id="chat-list" aria-live="polite"></div>
+        <!-- The message being answered, above the box (chat-send.js) -->
+        <div class="chat-reply-bar" id="chat-reply-bar" hidden>
+          <span class="chat-reply-text"></span>
+          <button type="button" class="chat-reply-close" aria-label="إلغاء الرد"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+        </div>
+        <form class="chat-compose" id="chat-compose">
+          <!-- A photo from the phone: the same picture icon as the photos page, inside the box (chat.js) -->
+          <button type="button" class="chat-attach" id="chat-attach" aria-label="ابعت صورة">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" /><circle cx="9" cy="10" r="1.6" /><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4" /></svg>
+          </button>
+          <input type="file" id="chat-attach-input" accept="image/*" hidden />
+          <textarea class="note-field chat-field" id="chat-field" dir="auto" rows="1" maxlength="1000"></textarea>
+          <button type="submit" class="chat-send" id="chat-send" aria-label="ابعت">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" /></svg>
+          </button>
+          <!-- In the send button's place while the box is empty: records a voice message (chat-voice.js) -->
+          <button type="button" class="chat-record" id="chat-record" aria-label="سجّل رسالة صوت">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" /></svg>
+          </button>
+          <!-- The box while recording: the time running, throw it away, or send it -->
+          <div class="chat-recording" id="chat-recording" hidden>
+            <button type="button" class="chat-recording-send" aria-label="ابعت"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21 23 12 2 3v7l15 2-15 2v7Z" /></svg></button>
+            <span class="chat-recording-dot" aria-hidden="true"></span>
+            <span class="chat-recording-time">0:00</span>
+            <button type="button" class="chat-recording-cancel" aria-label="امسح"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+          </div>
+        </form>
+      </section>
+
+      <section class="page" data-page="memories" aria-label="كلام حب">
+        <!-- The "open when" letters open from the top-right corner on the pile -->
+        <button type="button" class="corner-button letters-button" id="letters-button" data-open="letters" aria-label="افتح لما"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3" /><path d="m4 8 8 5.5L20 8" /></svg></button>
+        <!-- In the album that corner holds the trash instead: what was deleted in the last 30 days (trash.js), with how many wait there -->
+        <button type="button" class="corner-button trash-button photo-trash" data-trash="photo" aria-label="المحذوفات" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5" /><path d="M10 11.5h3a2 2 0 0 1 0 4h-2.5M11.5 10l-1.5 1.5 1.5 1.5" /></svg><span class="game-button-count trash-count"></span></button>
+        <header class="page-head">
+          <h2>Gallery</h2>
+        </header>
+        <!-- The pile ("المعرض") or every photo in a grid ("الألبوم") (album.js) -->
+        <div class="album-tabs" id="album-tabs" role="radiogroup" aria-label="طريقة العرض">
+          <button type="button" class="album-tab" role="radio" aria-checked="true" data-mode="browse">المعرض</button>
+          <button type="button" class="album-tab" role="radio" aria-checked="false" data-mode="album">الألبوم</button>
+        </div>
+        <div class="page-body">
+          <div class="album-pile" id="album-pile" tabindex="0" role="region" aria-label="الصور: اسحبي للتالية، واضغطي للفتح"></div>
+        </div>
+        <div class="album-view" id="album-view" hidden>
+          <div class="album-grid" id="album-grid"></div>
+        </div>
+        <input type="file" id="album-add-input" accept="image/*" multiple hidden />
+        <!-- The buttons above the tab bar, in one row; hidden ones leave no gap (album.css). The pile has only the send
+             button; the album only the + in the middle. A photo is deleted from the viewer that opens it -->
+        <div class="photo-actions" dir="ltr">
+          <!-- Sends the photo on top of the pile in the chat (album.js) -->
+          <button type="button" class="photo-share" id="album-share" dir="rtl"><span>ابعتها في الشات</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 3.5 11.2l6.3 2.3 2.3 6.3L20 4Z" /><path d="m9.8 13.5 4.4-4.4" /></svg></button>
+          <!-- Adds photos from the phone's gallery (pictures only); hidden for the test account (album.js) -->
+          <button type="button" class="album-add" id="album-add" aria-label="ضيف صور من الجاليري">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+        </div>
+        <!-- A soft word under the button once the photo went to the chat (album.js) -->
+        <span class="share-sent" id="album-sent" aria-live="polite">sent</span>
+      </section>
+
+      <section class="page" data-page="scratch" aria-label="مفاجأة النهاردة">
+        <!-- The love jar opens from the top-right corner, where other pages have their back arrow -->
+        <button type="button" class="corner-button jar-button" id="jar-button" data-open="jar" aria-label="برطمان الحب"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.5h8M7.5 6h9" /><path d="M7.5 6C5.5 7.5 5 9 5 11v7a2.5 2.5 0 0 0 2.5 2.5h9A2.5 2.5 0 0 0 19 18v-7c0-2-.5-3.5-2.5-5" /><path d="M12 16.5s-3-1.8-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.8-3 3.6-3 3.6Z" /></svg></button>
+        <header class="page-head">
+          <h2>Daily Reward</h2>
+        </header>
+        <!-- The other one's gift of today, once they scratched it (scratch.js) -->
+        <p class="partner-coupon" id="partner-coupon"><span class="partner-coupon-icon" aria-hidden="true"></span><span class="partner-coupon-text"></span></p>
+        <div class="wallet-panel" id="wallet-panel-today">
+          <p class="wallet-note" id="scratch-note">مفاجأة جديدة كل يوم</p>
+          <div class="scratch-card" id="scratch-card">
+            <div class="scratch-prize" id="scratch-prize" inert></div>
+            <canvas class="scratch-canvas" id="scratch-canvas" tabindex="0" role="button" aria-label="خربشي عشان تشوفي المفاجأة، أو اضغطي Enter"></canvas>
+          </div>
+        </div>
+        <div class="wallet-panel" id="wallet-panel-coupons" hidden>
+          <div class="wallet-list" id="wallet-list"></div>
+        </div>
+        <!-- Under the card: opens the wallet of every gift scratched; while it is open it is the back arrow in the jar's corner -->
+        <button type="button" class="corner-button wallet-button" id="wallet-button" aria-label="كوبوناتي" aria-expanded="false" aria-controls="wallet-panel-coupons">
+          <span class="wallet-button-label">كوبوناتي</span>
+          <svg class="wallet-button-ticket" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9V7.5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V9a3 3 0 0 0 0 6v1.5a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2V15a3 3 0 0 0 0-6Z" /><path d="M14.5 6v2.2M14.5 10.9v2.2M14.5 15.8V18" /></svg>
+          <svg class="wallet-button-back" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          <span class="game-button-count" id="wallet-count" hidden></span>
+        </button>
+        <p class="wallet-teaser" id="wallet-teaser">وعلى فكرة… في سر في الأبلكيشن مستني تكتشفيه</p>
+      </section>
+
+      <section class="page" data-page="letters" aria-label="رسايل افتحي لما">
+        <!-- Opened from the photos page's top-right button; the arrow goes back there -->
+        <button type="button" class="corner-button page-back" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+        <header class="page-head">
+          <h2>Daily Notes</h2>
+        </header>
+        <!-- How many of the letters she has found so far, in all and for each feeling -->
+        <div class="letters-progress" id="letters-progress"></div>
+        <div class="page-body">
+          <div class="deck-pile" id="open-when-deck" tabindex="0" role="region" aria-label="رسايل افتحي لما: اسحبي للجاية، واضغطي عشان تفتحي"></div>
+        </div>
+        <p class="open-when-note" id="open-when-note"></p>
+      </section>
+
+      <section class="page" data-page="games" aria-label="ألعابنا">
+        <!-- Opened from the game button on the map; the arrow goes back there -->
+        <button type="button" class="corner-button page-back" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+        <header class="page-head">
+          <h2>Games</h2>
+        </header>
+        <div class="games-body" id="games-body"></div>
+      </section>
+
+      <section class="page" data-page="menu" aria-label="منيو الأكل">
+        <!-- Opened from the menu button on the map; the arrow goes back there -->
+        <button type="button" class="corner-button page-back" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+        <header class="page-head">
+          <h2>Menu</h2>
+        </header>
+        <div class="menu-scroll">
+          <div class="menu-top">
+            <div class="menu-taste" id="menu-taste" role="radiogroup" aria-label="نوع الأكل"><div class="menu-taste-track">
+              <button type="button" class="menu-taste-option" role="radio" aria-checked="true" data-taste="main">الطبق الرئيسي</button>
+              <button type="button" class="menu-taste-option" role="radio" aria-checked="false" data-taste="veg">الخضار</button>
+              <button type="button" class="menu-taste-option" role="radio" aria-checked="false" data-taste="protein">البروتين</button>
+              <button type="button" class="menu-taste-option" role="radio" aria-checked="false" data-taste="sweet">الحلويات</button>
+              <button type="button" class="menu-taste-option" role="radio" aria-checked="false" data-taste="fav">المفضلة</button>
+            </div></div>
+          </div>
+          <!-- Only the dishes scroll, down to the tab bar: the + floats over them -->
+          <div class="menu-body">
+            <!-- Slides up behind the sections while the dishes are scrolled down, and comes back on the way up (menu.js) -->
+            <div class="menu-picker-fold" id="menu-picker-fold">
+              <div class="menu-picker">
+                <p class="menu-picker-hint">خلي المنيو يختار</p>
+                <div class="menu-picker-actions">
+                <!-- Whether the suggestion also has a sweet: lit when it does, grey when not -->
+                <button type="button" class="menu-sweet" id="menu-sweet" role="switch" aria-checked="false" aria-label="مع حلو" title="مع حلو">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 12.5h11.2l-1.5 7.5H7.9z" /><path d="M6.2 12.5a5.8 5 0 0 1 11.6 0" /><path d="M12 7.5V5.6" /></svg>
+                </button>
+                <button type="button" class="pill-button" id="menu-pick">
+                  اختارلنا
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" /><circle cx="8.5" cy="8.5" r="1.4" fill="currentColor" stroke="none" /><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" /><circle cx="15.5" cy="15.5" r="1.4" fill="currentColor" stroke="none" /></svg>
+                </button>
+                </div>
+              </div>
+            </div>
+            <div class="menu-results">
+              <div class="menu-list" id="menu-list"></div>
+              <p class="menu-empty" id="menu-empty" hidden></p>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="menu-add" id="menu-add" aria-label="ضيف أكلة">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+      </section>
+
+      <section class="page" data-page="recipes" aria-label="وصفاتنا">
+        <!-- The recipes of the day's plate (recipes-view.js); the arrow goes back to where they were opened from -->
+        <button type="button" class="corner-button page-back" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+        <header class="page-head">
+          <h2>Recipes</h2>
+        </header>
+        <div class="recipes-body" id="recipes-body"></div>
+      </section>
+
+      <section class="page" data-page="recipe" aria-label="الوصفة">
+        <button type="button" class="corner-button page-back" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+        <header class="page-head">
+          <h2>Recipe</h2>
+        </header>
+        <div class="recipe-body" id="recipe-body"></div>
+      </section>
+
+      <!-- Pages opened from a tab's top-right button: the jar from today's gift, Our Year from Memories Map (jar.js, year.js) -->
+      <section class="page" data-page="jar" aria-label="برطمان الحب">
+        <button type="button" class="corner-button page-back" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+        <header class="page-head">
+          <h2>Notes Jar</h2>
+        </header>
+        <div class="jar-body" id="jar-body"></div>
+      </section>
+
+      <section class="page" data-page="year" aria-label="سنتنا">
+        <button type="button" class="corner-button page-back" aria-label="رجوع"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+        <header class="page-head">
+          <h2>Year in Review</h2>
+        </header>
+        <div class="year-body" id="year-body"></div>
+      </section>
+    </main>
+
+    <!-- Bottom tab bar: one tab per page, switched by tabs.js through the URL hash -->
+    <nav class="tab-bar" id="tab-bar" aria-label="التنقل" hidden>
+      <!-- The current tab's circle, drawn as ink: a lead drop runs ahead to the new tab and the rest of the ink follows,
+           melting together on the way (the goo filter), the same ink as the letters button -->
+      <span class="tab-ink" aria-hidden="true"><i></i><i></i><i></i></span>
+      <!-- Left to right: today's gift, the photos, home, the chat, Memories Map (read right to left: Memories Map first) -->
+      <a class="tab" href="#scratch" data-tab="scratch">
+        <span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8.5" width="17" height="4" rx="1" /><path d="M5 12.5V20h14v-7.5M12 8.5V20" /><path d="M12 8.5C9.8 8.5 8 7.6 8 6.2S9.6 4.5 12 8.5c2.4-4 4-3.7 4-2.3S14.2 8.5 12 8.5Z" /></svg></span>
+        <span class="tab-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>
+        <span class="tab-label">مفاجأة</span>
+      </a>
+      <a class="tab" href="#memories" data-tab="memories">
+        <span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3" /><circle cx="9" cy="10" r="1.6" /><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4" /></svg></span>
+        <span class="tab-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>
+        <span class="tab-label">صور</span>
+      </a>
+      <a class="tab" href="#home" data-tab="home">
+        <span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7" /><path d="M5.5 9.5V20h13V9.5" /><path d="M10 20v-5.5h4V20" /></svg></span>
+        <span class="tab-label">الرئيسية</span>
+      </a>
+      <a class="tab" href="#chat" data-tab="chat">
+        <!-- The outlined paper plane, pointing right -->
+        <span class="tab-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 3.5 11.2l6.3 2.3 2.3 6.3L20 4Z" /><path d="m9.8 13.5 4.4-4.4" /></svg></span>
+        <span class="tab-dot" aria-hidden="true"></span>
+        <span class="tab-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>
+        <span class="tab-label">الشات</span>
+      </a>
+      <a class="tab" href="#story" data-tab="story">
+        <span class="tab-icon tab-icon--mirror"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.5" cy="6" r="1.4" /><circle cx="5.5" cy="12" r="1.4" /><circle cx="5.5" cy="18" r="1.4" /><path d="M10 6h10M10 12h10M10 18h10" /></svg></span>
+        <span class="tab-lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg></span>
+        <span class="tab-label">حكايتنا</span>
+      </a>
+      <!-- On the letters page the whole bar turns into this button once a locked letter is pressed; a tap anywhere else brings the tabs back -->
+      <a class="need-me-button" id="need-me-button" href="#chat" hidden>
+        <!-- The same ink drops as the locked-tab message, so the button appears the same way -->
+        <span class="need-me-goo" aria-hidden="true">
+          <span style="--x:6px;--y:-10px;--d:0s"></span>
+          <span style="--x:52px;--y:10px;--d:0.15s"></span>
+          <span style="--x:95px;--y:-10px;--d:0.3s"></span>
+          <span style="--x:140px;--y:10px;--d:0.1s"></span>
+          <span style="--x:184px;--y:-10px;--d:0.25s"></span>
+          <span style="--x:228px;--y:10px;--d:0.05s"></span>
+          <span style="--x:266px;--y:-10px;--d:0.2s"></span>
+        </span>
+        <span class="need-me-label">محتاجاك دلوقتي</span>
+      </a>
+      <!-- The red message that opens inside the bar from the pressed locked tab -->
+      <div class="tab-lock-bubble" id="tab-lock-bubble" role="status" aria-live="polite">
+        <!-- Ink drops that grow in place and melt into one rose shape (see the goo filter below) -->
+        <div class="tab-lock-goo" aria-hidden="true">
+          <span style="--x:6.3px;--y:-10px;--d:0s"></span>
+          <span style="--x:46.5px;--y:10px;--d:0.15s"></span>
+          <span style="--x:83px;--y:-10px;--d:0.3s"></span>
+          <span style="--x:125.8px;--y:10px;--d:0.1s"></span>
+          <span style="--x:163.8px;--y:-10px;--d:0.25s"></span>
+          <span style="--x:201.6px;--y:10px;--d:0.05s"></span>
+          <span style="--x:241.5px;--y:-10px;--d:0.2s"></span>
+        </div>
+        <span class="tab-lock-text" id="tab-lock-text"></span>
+      </div>
+    </nav>
+    <!-- On the home page, just above the tab bar: back to this month, while the map shows another one (plan-map.js) -->
+    <div class="admin-tools" id="admin-tools" dir="ltr">
+      <button type="button" class="admin-tool today-button" id="today-button" aria-label="ارجع للشهر الحالي" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#reset-arrow" /></svg>
+      </button>
+    </div>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <!-- The trash bottle, drawn once for the map's and every page's (sea-trash.js); only what is above the water shows -->
+        <clipPath id="sea-above"><path d="M-10 -20h92v57c-6 3-12 3-18 0s-12-3-18 0-12 3-18 0-12-3-18 0-8 2-20 0Z" /></clipPath>
+        <g id="sea-bottle">
+          <g transform="rotate(38 36 34)">
+            <path class="sea-glass" d="M31 9h10v10c0 3 7 5 7 12v23a5 5 0 0 1-5 5H29a5 5 0 0 1-5-5V31c0-7 7-9 7-12Z" />
+            <rect class="sea-cork" x="31.5" y="3" width="9" height="7" rx="2" />
+            <rect class="sea-paper" x="30" y="28" width="12" height="21" rx="2.5" />
+            <path class="sea-ink" d="M33 34h6M33 39h6" />
+            <path class="sea-shine" d="M28 33v18" />
+          </g>
+        </g>
+        <!-- A tighter goo for the small pill of the months strip (month-strip.js) -->
+        <!-- The arrow going round: back to this month, and the admin's Reset -->
+        <g id="reset-arrow"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" /><path d="M4.5 4.5v4h4" /></g>
+        <filter id="goo-small" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" />
+        </filter>
+        <filter id="goo" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="blur" />
+          <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="game-screen" id="game-screen" hidden></div>
+    <!-- Flips between the dark and light looks; the icon shows the look it will switch to -->
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="تبديل الوضع" aria-pressed="false" hidden>
+      <svg class="theme-toggle-icon theme-toggle-icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" />
+      </svg>
+      <svg class="theme-toggle-icon theme-toggle-icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6" />
+      </svg>
+    </button>
+
+    <!-- Turns the app's sounds off or on; under the theme button, on the home page only (sound-toggle.js) -->
+    <button type="button" class="theme-toggle sound-toggle" id="sound-toggle" aria-label="كتم الصوت" aria-pressed="false" hidden>
+      <svg class="sound-icon sound-icon--on" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" />
+        <path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" />
+      </svg>
+      <svg class="sound-icon sound-icon--off" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5Z" />
+        <path d="M16 9.5l5 5M21 9.5l-5 5" />
+      </svg>
+    </button>
+
+    <!-- Only on the admin's (Adam's) account, on the home page, under the sound button: the sections' locks and the usage meter (gift-switch.js) -->
+    <button type="button" class="theme-toggle locks-toggle" id="locks-toggle" aria-label="أقفال الأقسام" hidden>
+      <svg class="sound-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+    </button>
+
+    <!-- Full-screen view of one photo -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo" hidden>
+      <figure class="lightbox-stage">
+        <img class="lightbox-image" id="lightbox-image" alt="" draggable="false" />
+        <!-- The X sits on the photo itself, in its top left corner -->
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </figure>
+      <!-- Who added the photo, when, and its caption (only for photos added to the album) -->
+      <p class="lightbox-info" id="lightbox-info" hidden><span class="lightbox-info-name"></span><span class="lightbox-info-meta"></span></p>
+      <!-- Two worded pills under the photo: delete (on the right, only where it may be deleted) and send in the chat
+           (lightbox.js, album.js) -->
+      <div class="lightbox-actions">
+        <button type="button" class="pill-button is-delete lightbox-delete" id="lightbox-delete" dir="rtl" hidden>امسحها<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3" /></svg></button>
+        <button type="button" class="pill-button lightbox-share" id="lightbox-share" dir="rtl">ابعتها في الشات<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4 3.5 11.2l6.3 2.3 2.3 6.3L20 4Z" /><path d="m9.8 13.5 4.4-4.4" /></svg></button>
+      </div>
+      <span class="share-sent" id="lightbox-sent" aria-live="polite">sent</span>
+    </div>
+
+    <!-- One sheet, filled with a letter, a gift question or the secret -->
+    <dialog class="sheet" id="sheet">
+      <button type="button" class="sheet-close" id="sheet-close" aria-label="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <div id="sheet-body"></div>
+    </dialog>
+
+    <!-- Shows the cover as soon as its fonts are ready, without waiting for the module scripts to load -->
+    <script>
+      (function () {
+        var show = function () {
+          document.body.classList.add("fonts-ready");
+        };
+        Promise.all([
+          document.fonts.load('italic 600 1rem "Playfair Display"'),
+          document.fonts.load('600 1rem "Cairo"'),
+          document.fonts.load('700 1rem "Cairo"'),
+          document.fonts.load('1rem "Great Vibes"'),
+        ]).then(show, show);
+        setTimeout(show, 800);
+      })();
+    </script>
+    <script type="module" src="js/main.js?v=c0efbc8f"></script>
+  </body>
+</html>

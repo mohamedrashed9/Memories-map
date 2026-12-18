@@ -1,0 +1,407 @@
+/* css/scratch.css
+   The daily surprise: the other one's gift line, the scratch card, the wallet of coupons and its button. */
+
+/* Under the title: the other one's gift of today (or that they have not opened it yet), on one quiet line */
+.partner-coupon {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 24px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* The emoji sits after the words, on their left, like every emoji in the app */
+.partner-coupon-icon {
+  flex: none;
+  order: 1;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.partner-coupon-text {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Once the other one opened theirs, the line is a little brighter */
+.partner-coupon.is-open {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--champagne) 40%, transparent);
+}
+
+/* The wallet button sits under today's card as a pill with its name and a ticket (words right, icon left); while the
+   wallet is open it is the back arrow in the top-right corner, where the jar's button was */
+.wallet-button:not(.is-open) {
+  position: relative;
+  top: auto;
+  inset-inline-start: auto;
+  flex: none;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--pill-gap);
+  width: auto;
+  height: var(--pill-height);
+  margin-top: 6px;
+  padding: 0 var(--pill-pad);
+  border-radius: 999px;
+  font-size: var(--pill-font);
+  font-weight: 600;
+}
+
+.page[data-page="scratch"]:has(.wallet-button.is-open) .jar-button {
+  display: none;
+}
+
+/* The ticket, and the arrow while the wallet is open */
+.wallet-button .wallet-button-back,
+.wallet-button.is-open .wallet-button-label,
+.wallet-button.is-open .wallet-button-ticket,
+.wallet-button.is-open .game-button-count {
+  display: none;
+}
+
+.wallet-button.is-open .wallet-button-back {
+  display: block;
+}
+
+.wallet-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px 8px;
+}
+
+.wallet-panel[hidden] {
+  display: none;
+}
+
+.wallet-panel.from-left {
+  animation: walletPanelFromLeft 0.32s var(--ease);
+}
+
+.wallet-panel.from-right {
+  animation: walletPanelFromRight 0.32s var(--ease);
+}
+
+@keyframes walletPanelFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-44px);
+  }
+}
+
+@keyframes walletPanelFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(44px);
+  }
+}
+
+.wallet-note {
+  flex: none;
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+#wallet-panel-today .scratch-card {
+  flex: 0 1 340px;
+  height: auto;
+  min-height: 0;
+}
+
+.wallet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.wallet-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--champagne) 30%, transparent);
+}
+
+.wallet-item-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--raised);
+  font-size: 1.45rem;
+  line-height: 1;
+}
+
+.wallet-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.wallet-item-info h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.wallet-item-info p {
+  margin-top: 2px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.wallet-use {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 0.82rem;
+}
+
+/* The quiet label of a gift already sent to Adam, in the wallet and under today's ticket */
+.coupon-sent {
+  flex: none;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* A coupon the other one cancelled with a veto coupon */
+.coupon-sent.is-cancelled {
+  border-color: color-mix(in srgb, var(--rose) 55%, transparent);
+  color: var(--rose);
+}
+
+/* The empty wallet: a small card that pops up in the middle of the page */
+.wallet-list.is-empty {
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+}
+
+.wallet-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: min(100%, 290px);
+  margin-bottom: 40px;
+  padding: 22px 20px 20px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--muted);
+  animation: walletEmptyPop 0.45s var(--ease) both;
+}
+
+.wallet-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  background: var(--raised);
+  font-size: 1.6rem;
+}
+
+.wallet-empty-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+html[data-theme="light"] .wallet-empty {
+  box-shadow: 0 18px 40px rgba(60, 30, 40, 0.1);
+}
+
+@keyframes walletEmptyPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(8px);
+  }
+}
+
+/* A hint that something is hidden in the app (the secret heart on the home page) */
+.wallet-teaser {
+  flex: none;
+  padding: 4px 24px 14px;
+  font-family: var(--font-name), var(--font-ui);
+  font-style: italic;
+  font-size: 0.86rem;
+  /* A soft champagne, quieter than the text around it */
+  color: color-mix(in srgb, var(--champagne) 62%, transparent);
+  text-align: center;
+  /* Keeps its place but stays out of sight until a gift is scratched, then rises in gently */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.9s var(--ease) 0.6s, transform 0.9s var(--ease) 0.6s, visibility 0s linear 0.6s;
+}
+
+.wallet-teaser.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+html[data-theme="light"] .wallet-teaser {
+  color: color-mix(in srgb, var(--gold-dark) 75%, transparent);
+}
+
+/* Today's card sits a little above the middle of the page, with its line just above it and the coupons button just
+   under it: the panel takes only its own height, and the space left stays under the button */
+#wallet-panel-today {
+  flex: 0 1 auto;
+  padding-top: 24px;
+}
+
+.scratch-card {
+  position: relative;
+  display: grid;
+  width: min(100%, 340px);
+  height: min(100%, 360px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.scratch-prize {
+  display: grid;
+  place-items: center;
+}
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.6s ease;
+}
+
+.scratch-card.is-revealed .scratch-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Tiny flakes of gold flung from the brush while scratching (see flingFlakes in scratch.js) */
+.scratch-flake {
+  position: absolute;
+  z-index: 2;
+  border-radius: 1px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.coupon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+
+.coupon-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--raised);
+  font-size: 2rem;
+}
+
+.coupon-info {
+  display: grid;
+  gap: 4px;
+}
+
+.coupon-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.coupon-note {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.coupon-use {
+  margin-top: 8px;
+}
+
+/* The gold foil is pale next to the ivory page, so the scratch card gets an edge and a shadow to stand out */
+html[data-theme="light"] .scratch-card {
+  border-color: rgba(138, 106, 58, 0.35);
+  box-shadow: 0 14px 34px rgba(60, 30, 40, 0.18);
+}
+
+/* More than one of the same coupon: how many, beside its name */
+.wallet-item-times {
+  display: inline-block;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--gold) 20%, transparent);
+  color: var(--champagne);
+  font-size: 0.74rem;
+  line-height: 1.6;
+}
+
+html[data-theme="light"] .wallet-item-times {
+  color: var(--gold-dark);
+}
+
+/* The days a coupon still has; rose once it is about to run out */
+.wallet-item-left {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: var(--champagne);
+}
+
+.wallet-item-left.is-soon {
+  color: var(--rose);
+}
+
+html[data-theme="light"] .wallet-item-left:not(.is-soon) {
+  color: var(--gold-dark);
+}

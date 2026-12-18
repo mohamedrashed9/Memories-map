@@ -1,0 +1,77 @@
+/* The product look: laid over the tokens of base.css and a few fixed colours of other files, linked last */
+:root {
+  --ink: #0f141a;
+  --intro-glow: #14233a;
+  --scene-shine: #dbe7f5;
+  --surface: #161d25;
+  --raised: #1e2731;
+  --line: rgba(220, 232, 245, 0.1);
+  --map-grid: rgba(220, 232, 245, 0.1);
+  --text: #e9eef4;
+  --muted: #8d99a8;
+  --rose: #5b8def;
+  --ink-rose: #5b8def;
+  --rose-deep: #2f5bd3;
+  --rose-soft: rgba(91, 141, 239, 0.16);
+  --action-delete: #e8707a;
+  --champagne: #a9c4e4;
+  --gold: #a9c4e4;
+  --gold-light: #cddcee;
+  --gold-shine: #e6eef8;
+  --gold-dark: #4f6e93;
+  --bar-bg: #e9eef4;
+  --bar-ink: #1f2a36;
+  --paper: #1a222c;
+  --paper-ink: #e9eef4;
+  --cta: #3b74e6;
+  --tab-current: #2f5bd3;
+  --deck-0-from: #1f2a38;
+  --deck-0-to: #161d25;
+  --deck-1-from: #1c2b2c;
+  --deck-1-to: #161d25;
+  --deck-2-from: #232539;
+  --deck-2-to: #161d25;
+  --scrim: rgba(6, 10, 14, 0.7);
+  --font-name: "Cairo", system-ui, sans-serif;
+  --font-script: "Cairo", system-ui, sans-serif;
+}
+html[data-theme="light"] {
+  --pin-gold: #f0b44c;
+  --ink: #f2f5f9;
+  --surface: #ffffff;
+  --raised: #e8edf3;
+  --line: rgba(20, 35, 55, 0.12);
+  --map-grid: rgba(47, 91, 211, 0.1);
+  --text: #18212b;
+  --muted: #637081;
+  --rose: #2f6bd8;
+  --action-add: #3f8a62;
+  --action-edit: #4f6e93;
+  --action-delete: #c84a58;
+  --rose-soft: rgba(47, 107, 216, 0.12);
+  --champagne: #3d64a0;
+  --gold: #3d64a0;
+  --gold-dark: #2c4d80;
+  --bar-bg: #18212b;
+  --bar-ink: #dfe6ee;
+  --paper: #f2f5f9;
+  --paper-ink: #18212b;
+  --deck-0-from: #d6e4fb;
+  --deck-0-to: #f7faff;
+  --deck-1-from: #d4efe8;
+  --deck-1-to: #f6fcfa;
+  --deck-2-from: #e1def5;
+  --deck-2-to: #faf9fe;
+  --scrim: rgba(20, 35, 55, 0.45);
+  --intro-glow: #dde7f5;
+  --scene-shine: #3d64a0;
+}
+.page-head h2 { font-weight: 700; letter-spacing: 0.01em; }
+.game-title { font-weight: 700; font-size: 2.1rem; }
+.map-head #plan-summary { font: 600 1rem/1.4 var(--font-ui); }
+.particle { display: none !important; }
+.chat-list, html[data-theme="light"] .chat-list { --bubble-mine: linear-gradient(160deg, #3b74e6, #2a55b8); --bubble-mine-ink: #f4f8ff; }
+.chat-list { --bubble-theirs: #222b36; --bubble-theirs-edge: rgba(220, 232, 245, 0.07); }
+.month-dock { --dock-surface: color-mix(in srgb, var(--raised) var(--dock-open), #1f3d78); --dock-line: color-mix(in srgb, color-mix(in srgb, var(--gold-dark) 75%, var(--raised)) var(--dock-open), #6f8fb8); }
+.dock-year-fill { fill: #1f3d78; }
+.title-ribbon button { background: #2f5bd3; }

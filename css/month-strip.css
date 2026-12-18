@@ -1,0 +1,168 @@
+/* css/month-strip.css
+   The months under the home title card (month-strip.js places everything; here are its looks). Closed it is a wine tab
+   hanging from the card; open it turns into the dark strip. --dock-open runs from 0% to 100% between the two. */
+
+.month-dock {
+  --dock-open: 0%;
+  --dock-surface: color-mix(in srgb, var(--raised) var(--dock-open), #5a1827);
+  --dock-line: color-mix(in srgb, color-mix(in srgb, var(--gold-dark) 75%, var(--raised)) var(--dock-open), #b08a52);
+  position: absolute;
+  top: 0;
+  left: 0;
+  /* Under the title card, so the tab hangs from behind it */
+  z-index: 1;
+  width: 100%;
+  height: 260px;
+  pointer-events: none;
+  direction: ltr;
+}
+
+.month-dock[hidden] {
+  display: none;
+}
+
+/* One path drawn twice: its line first, then its fill over the inner half, so the joined shapes share one outline */
+.dock-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.4));
+}
+
+.dock-line {
+  fill: none;
+  stroke: var(--dock-line);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.dock-fill {
+  fill: var(--dock-surface);
+}
+
+/* The year's tab: the closed month's wine and gold line */
+.dock-year-line {
+  fill: none;
+  stroke: #b08a52;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.dock-year-fill {
+  fill: #5a1827;
+}
+
+.home-months {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  pointer-events: auto;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.home-months-track,
+.month-ink {
+  position: absolute;
+  inset: 0;
+}
+
+.month-ink {
+  pointer-events: none;
+}
+
+.month-ink i {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--tab-current);
+}
+
+.home-month {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 28px;
+  color: color-mix(in srgb, color-mix(in srgb, var(--text) 85%, var(--muted)) var(--dock-open), #fbf0e6);
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  direction: rtl;
+  transition: color 0.15s ease-out;
+}
+
+.home-month[aria-checked="true"] {
+  color: color-mix(in srgb, var(--text) var(--dock-open), #fbf0e6);
+}
+
+.home-month[aria-checked="true"].on-ink {
+  color: var(--on-accent);
+}
+
+.home-year {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fbf0e6;
+  font-size: 0.74rem;
+  font-weight: 800;
+  pointer-events: auto;
+}
+
+/* The years in their popup: the same pill slides to the picked one (segmented-slide.js), melted only while it moves */
+.year-list {
+  align-self: stretch;
+  width: 100%;
+  max-height: 55dvh;
+  overflow-y: auto;
+  margin-top: 16px;
+}
+
+.year-list-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.year-list:not(.is-moving) .seg-ink {
+  filter: none;
+}
+
+.year-choice {
+  flex: none;
+  width: min(100%, 220px);
+  min-height: 44px;
+  border-radius: 999px;
+  background: var(--raised);
+  color: var(--text);
+  font-weight: 800;
+}
+
+.year-choice[aria-checked="true"] {
+  color: var(--on-accent);
+}
+
+/* Before the pill is placed the picked year carries its own colour */
+.year-list-track:not(.has-thumb) .year-choice[aria-checked="true"] {
+  background: var(--tab-current);
+}
+
+/* A round button where the open strip is: it gives way, and comes back as the strip closes */
+.is-under-months {
+  opacity: 0 !important;
+  visibility: hidden;
+  transition: opacity 0.16s ease, visibility 0s 0.16s;
+}

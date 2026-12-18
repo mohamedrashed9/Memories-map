@@ -1,0 +1,193 @@
+/* css/intro.css
+   The cover the app opens on: stars that gather into a heart, the names under it and our line (see intro.js). */
+
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: min(100%, 480px);
+  margin-inline: auto;
+  overflow: hidden;
+  background: radial-gradient(120% 70% at 50% 40%, var(--intro-glow), var(--ink) 72%);
+  cursor: pointer;
+  /* A tap on the cover must never select text, open the long-press menu or scroll the page */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.7s;
+}
+
+/* Leaving the cover: it fades while drifting a touch larger, as if the home page comes forward through it */
+.intro-screen.fade-out {
+  opacity: 0;
+  transform: scale(1.06);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* The stars fill the whole cover */
+.intro-sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The 300 x 620 stage the scene is drawn on, scaled by intro.js to fit the screen and kept in the middle */
+.intro-stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  height: 620px;
+  transform: translate(-50%, -50%) scale(var(--intro-scale, 1));
+  pointer-events: none;
+}
+
+.intro-names {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 352px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 0.98;
+  text-align: center;
+}
+
+/* The names in a gold gradient, like gold leaf, with a soft glow behind them; the padding keeps the tall
+   letters (M, S) inside the gradient, and the negative margin takes that room back */
+.intro-name {
+  display: block;
+  position: relative;
+  font-size: 2.75rem;
+  line-height: 1.25;
+  padding: 0.35em 0.5em 0.25em;
+  margin: -0.3em 0 -0.36em;
+  background: linear-gradient(180deg, #fff6e4 10%, #f3e2c4 45%, #e8cfa6 65%, #b8893a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 14px rgba(232, 207, 166, 0.25));
+}
+
+/* Evens out the space above and under the line: Adam sits low, the S of Nour rises high */
+.intro-name:first-child {
+  top: 7px;
+}
+
+.intro-name:last-child {
+  top: 4px;
+}
+
+/* The ampersand between two gold hairlines, like a monogram */
+.intro-amp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 2px;
+  font-family: var(--font-name);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--rose);
+  text-shadow: 0 0 12px rgba(224, 80, 106, 0.45);
+}
+
+.intro-amp::before,
+.intro-amp::after {
+  content: "";
+  width: 54px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.intro-amp::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+/* The signature, at the foot of the cover (outside the scaled stage, so it stays at the bottom of every screen) */
+.intro-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(22px + var(--safe-bottom));
+  font-family: var(--font-name), var(--font-ui);
+  font-style: italic;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* The same upright brown heart as the gift line: the italic of the signature must not slant it */
+.intro-heart {
+  font-family: system-ui, sans-serif;
+  font-style: normal;
+}
+
+/* The names and the line rise in once the stars are well on their way */
+.intro-names,
+.intro-footer {
+  opacity: 0;
+}
+
+.intro-screen.is-playing .intro-names {
+  animation: introRise 1.2s 2.6s var(--ease) forwards;
+}
+
+.intro-screen.is-playing .intro-footer {
+  animation: introRise 1.2s 3.2s var(--ease) forwards;
+}
+
+@keyframes introRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+/* The light look: the same plain cream as the rest of the app (no pink glow), the names in wine, the hairlines in deep gold */
+html[data-theme="light"] .intro-screen {
+  background: var(--ink);
+}
+
+html[data-theme="light"] .intro-name {
+  background-image: linear-gradient(180deg, #a8485c 5%, #8a2a40 45%, #6b1d2e 75%, #4e1020 100%);
+  filter: drop-shadow(0 0 14px rgba(201, 59, 87, 0.15));
+}
+
+html[data-theme="light"] .intro-amp {
+  text-shadow: none;
+}
+
+html[data-theme="light"] .intro-amp::before {
+  background: linear-gradient(90deg, transparent, var(--gold-dark));
+}
+
+html[data-theme="light"] .intro-amp::after {
+  background: linear-gradient(90deg, var(--gold-dark), transparent);
+}
+
+/* The app is already in place under the fading cover (only the cover moves, one layer, so it stays smooth); the tab bar
+   rises into place just after */
+body.story-entering .tab-bar {
+  animation: tabBarIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+@keyframes tabBarIn {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}

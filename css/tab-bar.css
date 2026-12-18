@@ -1,0 +1,251 @@
+/* css/tab-bar.css
+   The bottom tab bar: its pill, the locked tab with its padlock and message, and the ink circle that follows the current tab. */
+
+/* A floating ivory pill: icons only, the current page is a filled circle */
+.tab-bar {
+  position: fixed;
+  bottom: calc(14px + var(--safe-bottom));
+  left: 50%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 999px;
+  background: var(--bar-bg);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+  direction: ltr;
+  transform: translateX(-50%);
+}
+
+/* Back from the chat: the bar is in place at once and only its icons fade in, the same light move as opening the chat */
+.tab-bar.is-returning .tab-icon {
+  animation: pageIn 0.18s ease-out both;
+}
+
+.tab-bar[hidden] {
+  display: none;
+}
+
+.tab {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--bar-ink);
+  transition: background 0.15s ease-out, color 0.15s ease-out, transform 0.1s ease-out;
+}
+
+.tab:active {
+  transform: scale(0.92);
+}
+
+.tab-icon {
+  display: grid;
+  place-items: center;
+}
+
+.tab-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A locked tab stays visible but dimmed, with a small padlock on its corner */
+.tab[data-locked] .tab-icon {
+  opacity: 0.45;
+}
+
+.tab-lock {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--rose);
+  color: var(--text);
+}
+
+/* The padlock goes once the tab opens */
+.tab:not([data-locked]) .tab-lock {
+  display: none;
+}
+
+.tab-lock svg {
+  width: 10px;
+  height: 10px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tab.is-shaking {
+  animation: tab-shake 0.45s ease;
+}
+
+@keyframes tab-shake {
+  20% { transform: translateX(-5px) rotate(-8deg); }
+  40% { transform: translateX(5px) rotate(8deg); }
+  60% { transform: translateX(-4px) rotate(-5deg); }
+  80% { transform: translateX(3px) rotate(4deg); }
+}
+
+/* The "not yet" message: ink drops grow inside the bar and melt into one shape in the selected tab's colour, with the bar's ivory padding as its border */
+.tab-lock-bubble {
+  position: absolute;
+  inset: 7px;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 999px;
+  pointer-events: none;
+  visibility: hidden;
+  /* Stays rendered until the drops have shrunk away (0.3s of stagger + 0.5s) */
+  transition: visibility 0s 0.85s;
+}
+
+.tab-lock-bubble.is-visible {
+  visibility: visible;
+  transition: none;
+}
+
+/* Bigger than its bubble or button so the blurred edges of the drops are cut off by it, not faded */
+.tab-lock-goo,
+.need-me-goo {
+  position: absolute;
+  inset: -20px;
+  filter: url(#goo);
+}
+
+.tab-lock-goo span {
+  position: absolute;
+  right: calc(20px + 26px - 35px);
+  top: 50%;
+  width: 70px;
+  height: 70px;
+  margin-top: -35px;
+  border-radius: 50%;
+  background: var(--tab-current);
+  /* Each drop sits at its own place along the bar (--x from the gift) and starts as nothing */
+  transform: translate(calc(var(--x) * -1), var(--y)) scale(0);
+  /* Closing plays the opening backwards: the drops that grew last shrink first */
+  transition: transform 0.5s ease-in calc(0.3s - var(--d));
+}
+
+.tab-lock-bubble.is-visible .tab-lock-goo span {
+  transform: translate(calc(var(--x) * -1), var(--y)) scale(1.5);
+  transition: transform 0.5s ease-out var(--d);
+}
+
+.tab-lock-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: transparent;
+  direction: rtl;
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.tab-lock-bubble.is-visible .tab-lock-text {
+  color: var(--on-accent);
+  transition: color 0.35s ease 0.45s;
+}
+
+.tab-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.tab.is-current {
+  background: var(--tab-current);
+  color: var(--on-accent);
+}
+
+/* The filled circle of the current tab, drawn as ink behind all the tabs and moved to the tab in --tab-index (set by
+   tabs.js). Three drops make it: the lead drop runs to the new tab first, the body and a small trailing drop follow a
+   little later, and the goo filter melts them into one stretching blob on the way, which settles back into a circle.
+   58px = one tab (52px) plus the gap (6px); 7px = the bar's padding; the ink layer reaches 14px past the bar so the
+   blur has room. Moving is only switched on after the first placement, so the circle never slides in when the story opens. */
+.tab-ink {
+  position: absolute;
+  inset: -14px;
+  filter: url(#goo);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tab-ink i {
+  position: absolute;
+  top: 21px;
+  left: 21px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--tab-current);
+  transform: translateX(calc(var(--tab-index, 0) * 58px));
+}
+
+/* The trailing drop is smaller, so the tail thins out behind the ink */
+.tab-ink i:nth-child(3) {
+  top: 31px;
+  left: 31px;
+  width: 32px;
+  height: 32px;
+}
+
+.tab-bar.has-indicator .tab-ink {
+  opacity: 1;
+}
+
+.tab-bar.indicator-ready .tab-ink {
+  transition: opacity 0.2s ease-out;
+}
+
+.tab-bar.indicator-ready .tab-ink i:nth-child(1) {
+  transition: transform 0.24s cubic-bezier(0.45, 0, 0.2, 1.15);
+}
+
+.tab-bar.indicator-ready .tab-ink i:nth-child(2) {
+  transition: transform 0.28s cubic-bezier(0.45, 0, 0.2, 1) 0.03s;
+}
+
+.tab-bar.indicator-ready .tab-ink i:nth-child(3) {
+  transition: transform 0.32s cubic-bezier(0.45, 0, 0.2, 1) 0.05s;
+}
+
+/* Once the circle is drawn by the bar, the tab itself stays clear and sits above it */
+.tab-bar.has-indicator .tab {
+  z-index: 1;
+}
+
+.tab-bar.has-indicator .tab.is-current {
+  background: transparent;
+}
+
+/* While the bar turns into the "I need you now" button the circle steps aside with the tabs. It comes back the moment
+   the button starts to leave (is-cta-in goes), not after the ink has finished shrinking away */
+.tab-bar.is-cta-in .tab-ink {
+  opacity: 0;
+}
+
+/* The button on its way out no longer catches taps, so the tabs work straight away */
+.tab-bar.is-cta:not(.is-cta-in) .need-me-button {
+  pointer-events: none;
+}

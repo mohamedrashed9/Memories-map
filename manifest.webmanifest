@@ -1,0 +1,11 @@
+{
+  "name": "Memories Map",
+  "short_name": "Memories Map",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#140d10",
+  "theme_color": "#140d10",
+  "icons": [{ "src": "images/site/icon-rounded.png", "sizes": "any", "type": "image/png", "purpose": "any" }]
+}
