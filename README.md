@@ -1,6 +1,6 @@
 # Memories Map
 
-A private, invite-only web app: a map of places and plans, a timeline with a countdown, live chat with voice
+A private, invite-only memories app for a small group (a trip, friends, family): a map of places and plans, a timeline with a countdown, live chat with voice
 notes, a shared photo album and a year-in-review. Arabic first (RTL), light and dark themes, works offline, and
 ships to Android as a Capacitor app.
 
