@@ -5,7 +5,10 @@ notes, a shared photo album and a year-in-review. Arabic first (RTL), light and 
 ships to Android as a Capacitor app.
 
 > This repository is a showcase only. The source code is private and is not published here.
-> The screenshots run on made-up demo data. No real names, photos or messages are shown.
+> The screenshots run on made-up demo data. No real names or messages are shown; the album photos are free
+> landscape photos from Unsplash.
+
+![Memories Map: the map, chat and photo album screens](docs/cover.jpg)
 
 ## Screens
 
